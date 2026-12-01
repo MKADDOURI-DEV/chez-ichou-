@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url>
+    <loc>https://www.chezichou.com/</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.chezichou.com/fr" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.chezichou.com/en" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.chezichou.com/ar" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.chezichou.com/" />
+    <priority>1.0</priority>
+  </url>
+  <url>
+    <loc>https://www.chezichou.com/fr/a-propos</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.chezichou.com/fr/a-propos" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.chezichou.com/en/about" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.chezichou.com/ar/about" />
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.chezichou.com/fr/chambres</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.chezichou.com/fr/chambres" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.chezichou.com/en/rooms" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.chezichou.com/ar/rooms" />
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://www.chezichou.com/fr/restaurant</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.chezichou.com/fr/restaurant" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.chezichou.com/en/restaurant" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.chezichou.com/ar/restaurant" />
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.chezichou.com/fr/experiences</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.chezichou.com/fr/experiences" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.chezichou.com/en/experiences" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.chezichou.com/ar/experiences" />
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.chezichou.com/fr/galerie</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.chezichou.com/fr/galerie" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.chezichou.com/en/gallery" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.chezichou.com/ar/gallery" />
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.chezichou.com/fr/avis</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.chezichou.com/fr/avis" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.chezichou.com/en/reviews" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.chezichou.com/ar/reviews" />
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.chezichou.com/fr/contact</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.chezichou.com/fr/contact" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.chezichou.com/en/contact" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.chezichou.com/ar/contact" />
+    <priority>0.9</priority>
+  </url>
+</urlset>

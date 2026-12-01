@@ -1,0 +1,6 @@
+{
+  "name": "Chez Ichou — Boutique Guesthouse in Dades Valley",
+  "description": "Authentic Moroccan boutique guesthouse in Ait Oudinar, Dades Valley & Dades Gorges. Discover peaceful accommodation, Moroccan gastronomy, and mountain experiences.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
