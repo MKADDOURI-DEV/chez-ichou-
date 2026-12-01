@@ -1,5 +1,7 @@
 import React from 'react';
-import { Check } from 'lucide-react';
+import { ArrowRight, Check } from 'lucide-react';
+import { PageHero } from '../components/PageHero';
+import { ImageReveal, Reveal, SplitReveal } from '../components/motion/primitives';
 import { SmartImage } from '../components/SmartImage';
 import { OFFICIAL_AMENITIES_AND_SERVICES } from '../data/hotelData';
 import { TRANSLATIONS } from '../data/translations';
@@ -14,87 +16,54 @@ export const AboutPage: React.FC<AboutPageProps> = ({ lang, onNavigate }) => {
   const t = TRANSLATIONS[lang].about;
 
   return (
-    <div className="pt-20 md:pt-24">
-      <section className="py-16 md:py-24 bg-[#F8F5EF]">
-        <div className="max-w-7xl mx-auto px-5 sm:px-8 grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
-          <div className="lg:col-span-6 space-y-6">
-            <p className="text-xs font-semibold tracking-wider text-[#B66D4B]">{t.kicker}</p>
-            <h1 className="font-editorial text-4xl sm:text-5xl font-semibold text-[#252522] leading-[1.1] text-balance">
-              {t.title}
-            </h1>
-            <p className="text-base sm:text-lg leading-relaxed text-[#252522]/80">{t.lead}</p>
-          </div>
-          <div className="lg:col-span-6">
-            <SmartImage
-              mediaId="heroValley"
-              lang={lang}
-              showEditorialNote
-              className="w-full aspect-[4/3] rounded-sm"
-            />
-          </div>
-        </div>
-      </section>
+    <div className="bg-[#F8F5EF]">
+      <PageHero lang={lang} mediaId="heroValley" kicker={t.kicker} title={t.title} subtitle={t.lead} />
 
-      <section className="py-16 md:py-24 bg-[#E9DDCC]/35 border-y border-[#E9DDCC]">
-        <div className="max-w-7xl mx-auto px-5 sm:px-8 grid grid-cols-1 md:grid-cols-3 gap-8">
+      <section className="py-24 md:py-32 bg-[#424B37] text-[#F8F5EF] grain">
+        <div className="max-w-6xl mx-auto px-5 sm:px-8">
           {t.pillars.map((pillar) => (
-            <article key={pillar.number} className="p-8 bg-[#F8F5EF] border border-[#E9DDCC] rounded-sm space-y-4">
-              <span className="text-xs font-semibold text-[#B66D4B] tabular-nums">
-                {pillar.number}
-              </span>
-              <h2 className="font-editorial text-2xl font-semibold text-[#252522]">
-                {pillar.title}
-              </h2>
-              <p className="text-sm leading-relaxed text-[#252522]/80">{pillar.body}</p>
-            </article>
+            <Reveal key={pillar.number} className="grid grid-cols-12 gap-4 md:gap-10 items-baseline py-10 md:py-14 border-t border-[#F8F5EF]/15 last:border-b">
+              <span className="col-span-3 md:col-span-2 font-editorial text-5xl md:text-7xl text-[#B66D4B] tabular-nums">{pillar.number}</span>
+              <h2 className="col-span-9 md:col-span-4 font-editorial text-3xl md:text-4xl">{pillar.title}</h2>
+              <p className="col-span-12 md:col-span-6 text-base leading-relaxed text-[#F8F5EF]/80">{pillar.body}</p>
+            </Reveal>
           ))}
         </div>
       </section>
 
-      <section className="py-16 md:py-24 bg-[#F8F5EF]">
-        <div className="max-w-7xl mx-auto px-5 sm:px-8 grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+      <section className="py-24 md:py-36">
+        <div className="max-w-7xl mx-auto px-5 sm:px-8 grid grid-cols-1 lg:grid-cols-12 gap-14 items-center">
           <div className="lg:col-span-6">
-            <SmartImage
-              mediaId="terracePool"
-              lang={lang}
-              showEditorialNote
-              className="w-full aspect-[4/3] rounded-sm"
-            />
+            <ImageReveal className="aspect-[4/5] rounded-t-[999px] rounded-b-sm">
+              <SmartImage mediaId="terracePool" lang={lang} showEditorialNote className="w-full h-full" />
+            </ImageReveal>
           </div>
-          <div className="lg:col-span-6 space-y-6">
-            <h2 className="font-editorial text-3xl sm:text-4xl font-semibold text-[#252522] text-balance">
-              {t.landscapeTitle}
-            </h2>
-            <p className="text-base leading-relaxed text-[#252522]/80">{t.landscapeBody}</p>
-            <div className="pt-2 border-t border-[#E9DDCC] space-y-3">
-              <p className="text-xs font-semibold text-[#B66D4B]">
-                {TRANSLATIONS[lang].rooms.amenitiesSectionTitle}
-              </p>
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-sm text-[#252522]/80">
-                {OFFICIAL_AMENITIES_AND_SERVICES.map((item) => (
-                  <div key={item.id} className="flex items-center gap-2">
-                    <Check className="w-4 h-4 text-[#B66D4B] shrink-0" />
+          <div className="lg:col-span-5 lg:col-start-8 space-y-7">
+            <h2 className="display-md text-balance"><SplitReveal text={t.landscapeTitle} /></h2>
+            <Reveal delay={0.1}><p className="text-base leading-relaxed text-[#252522]/80">{t.landscapeBody}</p></Reveal>
+            <div className="pt-4 border-t border-[#252522]/15 space-y-3">
+              <p className="eyebrow">{TRANSLATIONS[lang].rooms.amenitiesSectionTitle}</p>
+              <ul className="grid grid-cols-1 sm:grid-cols-2 gap-x-6 text-sm text-[#252522]/85">
+                {OFFICIAL_AMENITIES_AND_SERVICES.map((item, i) => (
+                  <Reveal as="li" key={item.id} delay={(i % 6) * 0.04} className="flex items-center gap-2.5 py-2.5 border-b border-[#252522]/10">
+                    <Check className="w-4 h-4 text-[#B66D4B] shrink-0" aria-hidden="true" />
                     <span>{item.label[lang]}</span>
-                  </div>
+                  </Reveal>
                 ))}
+              </ul>
+            </div>
+            <Reveal delay={0.15}>
+              <div className="flex flex-wrap gap-4 pt-2">
+                <button type="button" onClick={() => onNavigate('rooms')} className="btn btn-primary">
+                  {t.ctaRooms}
+                  <ArrowRight className="btn-arrow w-4 h-4" aria-hidden="true" />
+                </button>
+                <button type="button" onClick={() => onNavigate('contact')} className="btn border border-[#252522]/30 text-[#252522] hover:text-[#F8F5EF] [&::before]:bg-[#252522]">
+                  {t.ctaContact}
+                  <ArrowRight className="btn-arrow w-4 h-4" aria-hidden="true" />
+                </button>
               </div>
-            </div>
-            <div className="flex flex-wrap gap-4 pt-2">
-              <button
-                type="button"
-                onClick={() => onNavigate('rooms')}
-                className="px-6 py-3 bg-[#B66D4B] text-[#F8F5EF] text-sm font-medium rounded-sm hover:bg-[#9E5B3C] transition-colors"
-              >
-                {t.ctaRooms}
-              </button>
-              <button
-                type="button"
-                onClick={() => onNavigate('contact')}
-                className="px-6 py-3 border border-[#252522]/25 text-sm font-medium text-[#252522] rounded-sm hover:bg-[#252522] hover:text-[#F8F5EF] transition-colors"
-              >
-                {t.ctaContact}
-              </button>
-            </div>
+            </Reveal>
           </div>
         </div>
       </section>

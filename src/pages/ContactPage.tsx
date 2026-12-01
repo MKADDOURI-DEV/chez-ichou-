@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import {
+  ArrowRight,
   ArrowUpRight,
   CheckCircle2,
   Compass,
@@ -10,6 +11,9 @@ import {
   Phone,
 } from 'lucide-react';
 import { GoogleMapsLocation } from '../components/GoogleMapsLocation';
+import { PageHero } from '../components/PageHero';
+import { Reveal, SplitReveal } from '../components/motion/primitives';
+import { toast } from '../components/motion/Toast';
 import { PROPERTY_INFO } from '../data/hotelData';
 import { TRANSLATIONS } from '../data/translations';
 import { Language } from '../types';
@@ -35,9 +39,11 @@ export const ContactPage: React.FC<ContactPageProps> = ({ lang }) => {
 
     if (!name.trim() || !email.includes('@') || !message.trim()) {
       setError(t.errorMessage);
+      toast(t.errorMessage, 'error');
       return;
     }
     setSubmitted(true);
+    toast(t.successTitle, 'success');
   };
 
   const whatsappDirectUrl = `${PROPERTY_INFO.whatsappHref}?text=${encodeURIComponent(
@@ -59,22 +65,14 @@ export const ContactPage: React.FC<ContactPageProps> = ({ lang }) => {
   )}`;
 
   return (
-    <div className="pt-20 md:pt-24 bg-[#F8F5EF]">
-      <section className="py-14 md:py-20 border-b border-[#E9DDCC]">
-        <div className="max-w-7xl mx-auto px-5 sm:px-8 space-y-4">
-          <p className="text-xs font-semibold tracking-wider text-[#B66D4B]">{t.kicker}</p>
-          <h1 className="font-editorial text-4xl sm:text-5xl font-semibold text-[#252522]">
-            {t.title}
-          </h1>
-          <p className="text-base sm:text-lg text-[#252522]/80 max-w-2xl">{t.subtitle}</p>
-        </div>
-      </section>
+    <div className="bg-[#F8F5EF]">
+      <PageHero lang={lang} mediaId="terracePool" kicker={t.kicker} title={t.title} subtitle={t.subtitle} />
 
-      <section className="py-14 md:py-20">
+      <section className="py-20 md:py-28">
         <div className="max-w-7xl mx-auto px-5 sm:px-8 grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
           {/* Contact Details + Map */}
           <div className="lg:col-span-5 space-y-8">
-            <div className="bg-white border border-[#E9DDCC] rounded-sm p-6 sm:p-8 space-y-6">
+            <Reveal><div className="bg-white border border-[#E9DDCC] rounded-sm p-6 sm:p-8 space-y-6">
               <div className="flex items-start gap-3.5">
                 <MapPin className="w-5 h-5 text-[#B66D4B] mt-0.5 shrink-0" />
                 <div>
@@ -133,13 +131,13 @@ export const ContactPage: React.FC<ContactPageProps> = ({ lang }) => {
                   href={PROPERTY_INFO.whatsappHref}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="w-full inline-flex items-center justify-center gap-2 py-3.5 px-5 bg-[#424B37] text-[#F8F5EF] text-sm font-medium rounded-sm hover:bg-[#333B2A] transition-colors"
+                  className="btn btn-dark w-full justify-center"
                 >
                   <MessageCircle className="w-4 h-4" />
                   <span>{t.whatsappButton}</span>
                 </a>
               </div>
-            </div>
+            </div></Reveal>
 
             {/* Official Directions & Coordinates from chezichou.com/contact */}
             <div className="bg-white border border-[#E9DDCC] rounded-sm p-6 sm:p-8 space-y-4">
@@ -179,9 +177,9 @@ export const ContactPage: React.FC<ContactPageProps> = ({ lang }) => {
           </div>
 
           {/* Contact Form */}
-          <div className="lg:col-span-7 bg-white border border-[#E9DDCC] rounded-sm p-6 sm:p-10 space-y-6">
+          <Reveal className="lg:col-span-7"><div className="bg-white border border-[#E9DDCC] rounded-sm p-6 sm:p-10 space-y-8">
             <div>
-              <h2 className="font-editorial text-3xl font-semibold text-[#252522]">
+              <h2 className="display-md">
                 {t.formTitle}
               </h2>
               <p className="text-sm text-[#252522]/75 mt-1">{t.formSubtitle}</p>
@@ -191,7 +189,7 @@ export const ContactPage: React.FC<ContactPageProps> = ({ lang }) => {
               <form onSubmit={handleSubmit} className="space-y-5">
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div className="sm:col-span-2">
-                    <label htmlFor="contact-name" className="block text-xs font-medium text-[#252522]/75 mb-1.5">
+                    <label htmlFor="contact-name" className="eyebrow !text-[#252522]/60">
                       {t.nameLabel} *
                     </label>
                     <input
@@ -200,11 +198,11 @@ export const ContactPage: React.FC<ContactPageProps> = ({ lang }) => {
                       required
                       value={name}
                       onChange={(e) => setName(e.target.value)}
-                      className="w-full h-11 px-3 bg-[#F8F5EF]/50 border border-[#E9DDCC] rounded-sm text-sm focus:outline-none focus:border-[#B66D4B]"
+                      className="field"
                     />
                   </div>
                   <div>
-                    <label htmlFor="contact-email" className="block text-xs font-medium text-[#252522]/75 mb-1.5">
+                    <label htmlFor="contact-email" className="eyebrow !text-[#252522]/60">
                       {t.emailInputLabel} *
                     </label>
                     <input
@@ -213,11 +211,11 @@ export const ContactPage: React.FC<ContactPageProps> = ({ lang }) => {
                       required
                       value={email}
                       onChange={(e) => setEmail(e.target.value)}
-                      className="w-full h-11 px-3 bg-[#F8F5EF]/50 border border-[#E9DDCC] rounded-sm text-sm focus:outline-none focus:border-[#B66D4B]"
+                      className="field"
                     />
                   </div>
                   <div>
-                    <label htmlFor="contact-phone" className="block text-xs font-medium text-[#252522]/75 mb-1.5">
+                    <label htmlFor="contact-phone" className="eyebrow !text-[#252522]/60">
                       {t.phoneInputLabel}
                     </label>
                     <input
@@ -226,11 +224,11 @@ export const ContactPage: React.FC<ContactPageProps> = ({ lang }) => {
                       dir="ltr"
                       value={phone}
                       onChange={(e) => setPhone(e.target.value)}
-                      className="w-full h-11 px-3 bg-[#F8F5EF]/50 border border-[#E9DDCC] rounded-sm text-sm tabular-nums focus:outline-none focus:border-[#B66D4B]"
+                      className="field tabular-nums"
                     />
                   </div>
                   <div>
-                    <label htmlFor="contact-arrival" className="block text-xs font-medium text-[#252522]/75 mb-1.5">
+                    <label htmlFor="contact-arrival" className="eyebrow !text-[#252522]/60">
                       {t.arrivalLabel}
                     </label>
                     <input
@@ -238,11 +236,11 @@ export const ContactPage: React.FC<ContactPageProps> = ({ lang }) => {
                       type="date"
                       value={arrival}
                       onChange={(e) => setArrival(e.target.value)}
-                      className="w-full h-11 px-3 bg-[#F8F5EF]/50 border border-[#E9DDCC] rounded-sm text-sm tabular-nums focus:outline-none focus:border-[#B66D4B]"
+                      className="field tabular-nums"
                     />
                   </div>
                   <div>
-                    <label htmlFor="contact-departure" className="block text-xs font-medium text-[#252522]/75 mb-1.5">
+                    <label htmlFor="contact-departure" className="eyebrow !text-[#252522]/60">
                       {t.departureLabel}
                     </label>
                     <input
@@ -251,13 +249,13 @@ export const ContactPage: React.FC<ContactPageProps> = ({ lang }) => {
                       min={arrival || undefined}
                       value={departure}
                       onChange={(e) => setDeparture(e.target.value)}
-                      className="w-full h-11 px-3 bg-[#F8F5EF]/50 border border-[#E9DDCC] rounded-sm text-sm tabular-nums focus:outline-none focus:border-[#B66D4B]"
+                      className="field tabular-nums"
                     />
                   </div>
                 </div>
 
                 <div>
-                  <label htmlFor="contact-msg" className="block text-xs font-medium text-[#252522]/75 mb-1.5">
+                  <label htmlFor="contact-msg" className="eyebrow !text-[#252522]/60">
                     {t.messageLabel} *
                   </label>
                   <textarea
@@ -266,7 +264,7 @@ export const ContactPage: React.FC<ContactPageProps> = ({ lang }) => {
                     required
                     value={message}
                     onChange={(e) => setMessage(e.target.value)}
-                    className="w-full p-3 bg-[#F8F5EF]/50 border border-[#E9DDCC] rounded-sm text-sm focus:outline-none focus:border-[#B66D4B]"
+                    className="field resize-none"
                   />
                 </div>
 
@@ -276,11 +274,9 @@ export const ContactPage: React.FC<ContactPageProps> = ({ lang }) => {
                   </p>
                 )}
 
-                <button
-                  type="submit"
-                  className="px-7 py-3.5 bg-[#B66D4B] text-[#F8F5EF] text-sm font-medium rounded-sm hover:bg-[#9E5B3C] transition-colors"
-                >
+                <button type="submit" className="btn btn-primary">
                   {t.submitButton}
+                  <ArrowRight className="btn-arrow w-4 h-4" aria-hidden="true" />
                 </button>
               </form>
             ) : (
@@ -300,14 +296,14 @@ export const ContactPage: React.FC<ContactPageProps> = ({ lang }) => {
                     href={whatsappDirectUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 px-5 py-3 bg-[#424B37] text-[#F8F5EF] text-sm font-medium rounded-sm hover:bg-[#333B2A] transition-colors"
+                    className="btn btn-dark"
                   >
                     <MessageCircle className="w-4 h-4" />
                     <span>{t.whatsappButton}</span>
                   </a>
                   <a
                     href={mailtoUrl}
-                    className="inline-flex items-center gap-2 px-5 py-3 bg-[#252522] text-[#F8F5EF] text-sm font-medium rounded-sm hover:bg-[#383834] transition-colors"
+                    className="btn btn-primary"
                   >
                     <Mail className="w-4 h-4" />
                     <span>{PROPERTY_INFO.email}</span>
@@ -315,7 +311,7 @@ export const ContactPage: React.FC<ContactPageProps> = ({ lang }) => {
                 </div>
               </div>
             )}
-          </div>
+          </div></Reveal>
         </div>
       </section>
     </div>

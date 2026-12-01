@@ -299,7 +299,7 @@ export const HomePage: React.FC<HomePageProps> = ({
                     <div className="absolute inset-x-0 bottom-0 p-6 md:p-8 text-[#F8F5EF] space-y-2 transition-transform duration-700 ease-[cubic-bezier(.22,1,.36,1)] group-hover:-translate-y-1">
                       <span className="eyebrow !text-[#E9DDCC] tabular-nums">{exp.number} · {exp.subtitle[lang]}</span>
                       <h3 className="font-editorial text-2xl md:text-4xl leading-tight">{exp.title[lang]}</h3>
-                      <p className="text-sm leading-relaxed text-[#F8F5EF]/80 max-w-md md:max-h-0 md:opacity-0 md:group-hover:max-h-40 md:group-hover:opacity-100 md:group-focus-visible:max-h-40 md:group-focus-visible:opacity-100 overflow-hidden transition-[max-height,opacity] duration-700">
+                      <p className="text-sm leading-relaxed text-[#F8F5EF]/80 max-w-md [@media(hover:hover)_and_(min-width:48rem)]:max-h-0 [@media(hover:hover)_and_(min-width:48rem)]:opacity-0 group-hover:max-h-40 group-hover:opacity-100 group-focus-visible:max-h-40 group-focus-visible:opacity-100 overflow-hidden transition-[max-height,opacity] duration-700">
                         {exp.description[lang]}
                       </p>
                     </div>

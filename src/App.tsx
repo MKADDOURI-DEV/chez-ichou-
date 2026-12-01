@@ -5,6 +5,9 @@ import { Navbar } from './components/Navbar';
 import { Loader } from './components/motion/Loader';
 import { PageTransition } from './components/motion/PageTransition';
 import { ScrollProgress } from './components/motion/primitives';
+import { CustomCursor } from './components/motion/CustomCursor';
+import { Toaster } from './components/motion/Toast';
+import { FloatingActions } from './components/FloatingActions';
 import { TRANSLATIONS } from './data/translations';
 import { AboutPage } from './pages/AboutPage';
 import { ContactPage } from './pages/ContactPage';
@@ -234,6 +237,9 @@ export default function App() {
 
       <Loader />
       <ScrollProgress />
+      <CustomCursor lang={lang} />
+      <Toaster />
+      <FloatingActions lang={lang} />
 
       <Navbar
         lang={lang}

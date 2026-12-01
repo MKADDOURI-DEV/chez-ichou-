@@ -1,4 +1,6 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
+import { AnimatePresence, motion } from 'motion/react';
+import { toast } from './motion/Toast';
 import { CheckCircle2, Mail, MessageCircle, X } from 'lucide-react';
 import {
   BOOKING_ENGINE_CONFIG,
@@ -35,7 +37,17 @@ export const BookingModal: React.FC<BookingModalProps> = ({
   const [error, setError] = useState<string | null>(null);
   const [submitted, setSubmitted] = useState(false);
 
-  if (!isOpen) return null;
+  useEffect(() => {
+    if (!isOpen) return;
+    const prev = document.documentElement.style.overflow;
+    document.documentElement.style.overflow = 'hidden';
+    const onKey = (e: KeyboardEvent) => e.key === 'Escape' && onClose();
+    window.addEventListener('keydown', onKey);
+    return () => {
+      document.documentElement.style.overflow = prev;
+      window.removeEventListener('keydown', onKey);
+    };
+  }, [isOpen, onClose]);
 
   const todayStr = new Date().toISOString().split('T')[0];
 
@@ -60,10 +72,12 @@ export const BookingModal: React.FC<BookingModalProps> = ({
 
     if (draft.checkIn && draft.checkOut && draft.checkOut <= draft.checkIn) {
       setError(t.validationDateError);
+      toast(t.validationDateError, 'error');
       return;
     }
     if (!guestName.trim() || (!guestEmail.trim() && !guestPhone.trim())) {
       setError(t.validationContactError);
+      toast(t.validationContactError, 'error');
       return;
     }
 
@@ -73,16 +87,29 @@ export const BookingModal: React.FC<BookingModalProps> = ({
     }
 
     setSubmitted(true);
+    toast(t.successTitle, 'success');
   };
 
   return (
-    <div
+    <AnimatePresence>
+      {isOpen && (
+    <motion.div
+      initial={{ opacity: 0 }}
+      animate={{ opacity: 1 }}
+      exit={{ opacity: 0 }}
+      transition={{ duration: 0.35 }}
+      onMouseDown={(e) => e.target === e.currentTarget && onClose()}
       role="dialog"
       aria-modal="true"
       aria-labelledby="booking-modal-title"
       className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#252522]/65 backdrop-blur-sm"
     >
-      <div className="relative w-full max-w-2xl max-h-[92vh] overflow-y-auto bg-[#F8F5EF] text-[#252522] border border-[#E9DDCC] rounded-sm shadow-xl">
+      <motion.div
+        initial={{ opacity: 0, y: 40, scale: 0.98 }}
+        animate={{ opacity: 1, y: 0, scale: 1 }}
+        exit={{ opacity: 0, y: 24 }}
+        transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
+        className="relative w-full max-w-2xl max-h-[92vh] overflow-y-auto bg-[#F8F5EF] text-[#252522] border border-[#E9DDCC] rounded-sm shadow-xl">
         <div className="flex items-start justify-between gap-4 p-6 md:p-8 border-b border-[#E9DDCC]">
           <div>
             <h2 id="booking-modal-title" className="font-editorial text-3xl font-semibold">
@@ -241,7 +268,7 @@ export const BookingModal: React.FC<BookingModalProps> = ({
               <div className="flex flex-col sm:flex-row gap-3 pt-2">
                 <button
                   type="submit"
-                  className="flex-1 py-3 px-5 bg-[#B66D4B] text-[#F8F5EF] text-sm font-medium rounded-sm hover:bg-[#9E5B3C] transition-colors"
+                  className="btn btn-primary flex-1 justify-center"
                 >
                   {t.confirmRequest}
                 </button>
@@ -297,7 +324,9 @@ export const BookingModal: React.FC<BookingModalProps> = ({
             </div>
           )}
         </div>
-      </div>
-    </div>
+      </motion.div>
+    </motion.div>
+      )}
+    </AnimatePresence>
   );
 };

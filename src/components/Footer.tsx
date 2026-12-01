@@ -1,5 +1,5 @@
 import React from 'react';
-import { ArrowUpRight, Mail, MapPin, Phone } from 'lucide-react';
+import { ArrowRight, ArrowUpRight, Mail, MapPin, Phone } from 'lucide-react';
 import { PROPERTY_INFO } from '../data/hotelData';
 import { TRANSLATIONS } from '../data/translations';
 import { Language, PageRoute } from '../types';
@@ -31,7 +31,7 @@ export const Footer: React.FC<FooterProps> = ({
   ];
 
   return (
-    <footer className="bg-[#252522] text-[#F8F5EF] border-t border-[#424B37]/40">
+    <footer className="relative overflow-hidden bg-[#252522] text-[#F8F5EF] border-t border-[#424B37]/40">
       <div className="max-w-7xl mx-auto px-5 sm:px-8 py-16 md:py-20">
         <div className="grid grid-cols-1 md:grid-cols-12 gap-12 pb-12 border-b border-[#F8F5EF]/15">
           {/* Brand Column */}
@@ -73,7 +73,7 @@ export const Footer: React.FC<FooterProps> = ({
                   <button
                     type="button"
                     onClick={() => onNavigate(item.route)}
-                    className="text-[#F8F5EF]/80 hover:text-[#B66D4B] transition-colors text-start"
+                    className="link-underline text-[#F8F5EF]/80 hover:text-[#F8F5EF] transition-colors text-start"
                   >
                     {item.label}
                   </button>
@@ -97,7 +97,7 @@ export const Footer: React.FC<FooterProps> = ({
                 <a
                   href={PROPERTY_INFO.phoneHref}
                   dir="ltr"
-                  className="hover:text-[#B66D4B] transition-colors tabular-nums"
+                  className="link-underline tabular-nums"
                 >
                   {PROPERTY_INFO.phoneDisplay}
                 </a>
@@ -106,7 +106,7 @@ export const Footer: React.FC<FooterProps> = ({
                 <Mail className="w-4 h-4 text-[#B66D4B] shrink-0" />
                 <a
                   href={`mailto:${PROPERTY_INFO.email}`}
-                  className="hover:text-[#B66D4B] transition-colors"
+                  className="link-underline"
                 >
                   {PROPERTY_INFO.email}
                 </a>
@@ -122,21 +122,24 @@ export const Footer: React.FC<FooterProps> = ({
             <button
               type="button"
               onClick={onOpenBooking}
-              className="w-full py-3 px-4 bg-[#B66D4B] text-[#F8F5EF] text-sm font-medium rounded-sm hover:bg-[#9E5B3C] transition-colors whitespace-nowrap"
+              className="btn btn-primary w-full justify-center !px-4 whitespace-nowrap"
             >
               {t.footer.bookDirect}
+              <ArrowRight className="btn-arrow w-4 h-4" aria-hidden="true" />
             </button>
             <a
               href={PROPERTY_INFO.officialWebsite}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 text-xs text-[#E9DDCC]/75 hover:text-[#F8F5EF] transition-colors pt-1"
+              className="link-underline inline-flex items-center gap-1.5 text-xs text-[#E9DDCC]/75 hover:text-[#F8F5EF] transition-colors"
             >
               <span>www.chezichou.com</span>
               <ArrowUpRight className="w-3.5 h-3.5" />
             </a>
           </div>
         </div>
+
+        <p aria-hidden="true" className="font-editorial select-none text-center text-[clamp(4rem,19vw,17rem)] leading-[0.85] tracking-tight text-[#F8F5EF]/[0.06] pt-10 -mb-2 whitespace-nowrap">Chez Ichou</p>
 
         <div className="pt-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-xs text-[#E9DDCC]/65">
           <p>{t.footer.copyright}</p>
