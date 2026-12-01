@@ -48,6 +48,17 @@ export function Loader() {
           exit={{ clipPath: 'inset(0 0 100% 0)' }}
           transition={{ duration: 1, ease: EASE }}
         >
+          <motion.img
+            src="/logo-192.png"
+            alt=""
+            aria-hidden="true"
+            width={96}
+            height={96}
+            className="w-24 h-24 rounded-sm mb-8 shadow-[0_20px_50px_-20px_rgba(0,0,0,.8)]"
+            initial={{ opacity: 0, scale: 0.85 }}
+            animate={{ opacity: 1, scale: 1 }}
+            transition={{ duration: 0.9, ease: EASE }}
+          />
           <div className="overflow-hidden">
             <motion.p
               className="font-editorial text-5xl md:text-7xl tracking-tight"

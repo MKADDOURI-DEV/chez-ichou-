@@ -89,8 +89,9 @@ export const Navbar: React.FC<NavbarProps> = ({
           <button
             type="button"
             onClick={() => handleLinkClick('home')}
-            className="font-editorial text-2xl md:text-[30px] font-semibold tracking-tight whitespace-nowrap shrink-0 rounded-sm"
+            className="inline-flex items-center gap-3 font-editorial text-2xl md:text-[30px] font-semibold tracking-tight whitespace-nowrap shrink-0 rounded-sm"
           >
+            <img src="/logo-192.png" alt="" aria-hidden="true" width={40} height={40} className="w-9 h-9 md:w-10 md:h-10 rounded-sm" />
             Chez Ichou
           </button>
 

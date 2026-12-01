@@ -1,5 +1,5 @@
 import React from 'react';
-import { ArrowRight, ArrowUpRight, Mail, MapPin, Phone } from 'lucide-react';
+import { ArrowRight, Mail, MapPin, Phone } from 'lucide-react';
 import { PROPERTY_INFO } from '../data/hotelData';
 import { TRANSLATIONS } from '../data/translations';
 import { Language, PageRoute } from '../types';
@@ -36,9 +36,14 @@ export const Footer: React.FC<FooterProps> = ({
         <div className="grid grid-cols-1 md:grid-cols-12 gap-12 pb-12 border-b border-[#F8F5EF]/15">
           {/* Brand Column */}
           <div className="md:col-span-4 space-y-5">
-            <h2 className="font-editorial text-3xl font-semibold tracking-tight text-[#F8F5EF]">
-              Chez Ichou
-            </h2>
+            <img
+              src="/logo.png"
+              alt="Chez Ichou Guesthouse"
+              width={112}
+              height={112}
+              loading="lazy"
+              className="w-28 h-28 rounded-sm shadow-[0_20px_40px_-20px_rgba(0,0,0,.7)]"
+            />
             <p className="text-sm leading-relaxed text-[#E9DDCC]/85 max-w-sm">
               {t.footer.tagline}
             </p>
@@ -127,15 +132,6 @@ export const Footer: React.FC<FooterProps> = ({
               {t.footer.bookDirect}
               <ArrowRight className="btn-arrow w-4 h-4" aria-hidden="true" />
             </button>
-            <a
-              href={PROPERTY_INFO.officialWebsite}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="link-underline inline-flex items-center gap-1.5 text-xs text-[#E9DDCC]/75 hover:text-[#F8F5EF] transition-colors"
-            >
-              <span>www.chezichou.com</span>
-              <ArrowUpRight className="w-3.5 h-3.5" />
-            </a>
           </div>
         </div>
 
@@ -143,7 +139,6 @@ export const Footer: React.FC<FooterProps> = ({
 
         <div className="pt-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-xs text-[#E9DDCC]/65">
           <p>{t.footer.copyright}</p>
-          <p>{t.footer.officialLink}</p>
         </div>
       </div>
     </footer>
