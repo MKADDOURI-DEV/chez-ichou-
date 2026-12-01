@@ -1,7 +1,7 @@
 import React, { useRef, useState } from 'react';
 import { motion, useReducedMotion, useScroll, useTransform } from 'motion/react';
 import { alreadyLoaded } from '../components/motion/Loader';
-import { EASE, Magnetic, SplitReveal } from '../components/motion/primitives';
+import { EASE, ImageReveal, Magnetic, Reveal, SplitReveal } from '../components/motion/primitives';
 import { ArrowRight, ArrowUpRight, Mail, MapPin, MessageCircle, Phone } from 'lucide-react';
 import { BookingBar } from '../components/BookingBar';
 import { GoogleMapsLocation } from '../components/GoogleMapsLocation';
@@ -130,388 +130,371 @@ export const HomePage: React.FC<HomePageProps> = ({
         onSubmit={() => onOpenBooking()}
       />
 
-      {/* 3. Short Introduction About Chez Ichou */}
-      <section className="py-20 md:py-28 bg-[#F8F5EF]">
-        <div className="max-w-7xl mx-auto px-5 sm:px-8 grid grid-cols-1 lg:grid-cols-12 gap-12 items-stretch">
-          <div className="lg:col-span-6 flex flex-col justify-center space-y-6">
-            <p className="text-xs font-semibold tracking-wider text-[#B66D4B]">
-              {sec.introKicker}
-            </p>
-            <h2 className="font-editorial text-3xl sm:text-4xl md:text-[42px] leading-[1.15] font-semibold text-[#252522] text-balance">
-              {sec.introTitle}
+      {/* 3. Editorial introduction: asymmetric, overlapping imagery */}
+      <section className="py-24 md:py-36 bg-[#F8F5EF] grain">
+        <div className="max-w-7xl mx-auto px-5 sm:px-8 grid grid-cols-1 lg:grid-cols-12 gap-14 lg:gap-8 items-center">
+          <div className="lg:col-span-5 space-y-7">
+            <Reveal><p className="eyebrow">{sec.introKicker}</p></Reveal>
+            <h2 className="display-md text-balance">
+              <SplitReveal text={sec.introTitle} />
             </h2>
-            <p className="text-base leading-relaxed text-[#252522]/80">{sec.introBody1}</p>
-            <p className="text-base leading-relaxed text-[#252522]/80">{sec.introBody2}</p>
-            <div className="pt-2">
-              <button
-                type="button"
-                onClick={() => onNavigate('about')}
-                className="inline-flex items-center gap-2 text-sm font-medium text-[#252522] border-b border-[#B66D4B] pb-1 hover:text-[#B66D4B] transition-colors"
-              >
+            <Reveal delay={0.1}><p className="text-base leading-relaxed text-[#252522]/80">{sec.introBody1}</p></Reveal>
+            <Reveal delay={0.18}><p className="text-base leading-relaxed text-[#252522]/80">{sec.introBody2}</p></Reveal>
+            <Reveal delay={0.25}>
+              <button type="button" onClick={() => onNavigate('about')} className="link-underline inline-flex items-center gap-2 text-sm font-semibold tracking-wide">
                 <span>{sec.introLink}</span>
-                <ArrowRight className="w-4 h-4 rtl:rotate-180" />
+                <ArrowRight className="w-4 h-4 rtl:rotate-180" aria-hidden="true" />
               </button>
-            </div>
+            </Reveal>
           </div>
 
-          <div className="lg:col-span-6">
-            <SmartImage
-              mediaId="courtyardLounge"
-              lang={lang}
-              showEditorialNote
-              className="w-full h-full min-h-[340px] lg:min-h-[460px] rounded-sm"
-            />
+          <div className="lg:col-span-7 relative lg:ps-10">
+            <ImageReveal className="aspect-[4/5] sm:aspect-[5/4] lg:aspect-[4/5] rounded-t-[999px] rounded-b-sm">
+              <SmartImage mediaId="courtyardLounge" lang={lang} className="w-full h-full" />
+            </ImageReveal>
+            <div className="hidden md:block absolute -bottom-14 start-0 lg:-start-6 w-[42%] float-slow">
+              <ImageReveal className="aspect-square rounded-sm shadow-[0_30px_60px_-30px_rgba(37,37,34,.55)] border-[6px] border-[#F8F5EF]" parallax={18}>
+                <SmartImage mediaId="terracePool" lang={lang} className="w-full h-full" />
+              </ImageReveal>
+            </div>
           </div>
         </div>
       </section>
 
-      {/* 4. Featured Accommodation Section */}
-      <section className="py-20 md:py-28 bg-[#E9DDCC]/35 border-y border-[#E9DDCC]">
-        <div className="max-w-7xl mx-auto px-5 sm:px-8 space-y-12">
-          <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
-            <div className="max-w-2xl space-y-3">
-              <p className="text-xs font-semibold tracking-wider text-[#B66D4B]">
-                {sec.roomsKicker}
-              </p>
-              <h2 className="font-editorial text-3xl sm:text-4xl font-semibold text-[#252522] text-balance">
-                {sec.roomsTitle}
-              </h2>
-              <p className="text-base text-[#252522]/75">{sec.roomsSubtitle}</p>
+      {/* 4. Featured accommodation: alternating asymmetric rows */}
+      <section className="py-24 md:py-32 bg-[#E9DDCC]/40">
+        <div className="max-w-7xl mx-auto px-5 sm:px-8">
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-8 mb-16 md:mb-24">
+            <div className="max-w-2xl space-y-4">
+              <Reveal><p className="eyebrow">{sec.roomsKicker}</p></Reveal>
+              <h2 className="display-lg text-balance"><SplitReveal text={sec.roomsTitle} /></h2>
+              <Reveal delay={0.1}><p className="text-base text-[#252522]/75">{sec.roomsSubtitle}</p></Reveal>
             </div>
-            <button
-              type="button"
-              onClick={() => onNavigate('rooms')}
-              className="inline-flex items-center gap-2 px-5 py-2.5 border border-[#252522]/25 text-sm font-medium text-[#252522] rounded-sm hover:border-[#252522] hover:bg-[#252522] hover:text-[#F8F5EF] transition-colors self-start md:self-auto whitespace-nowrap"
-            >
-              <span>{sec.viewAllRooms}</span>
-              <ArrowRight className="w-4 h-4 rtl:rotate-180" />
-            </button>
+            <Reveal>
+              <button type="button" onClick={() => onNavigate('rooms')} className="btn btn-dark whitespace-nowrap">
+                {sec.viewAllRooms}
+                <ArrowRight className="btn-arrow w-4 h-4" aria-hidden="true" />
+              </button>
+            </Reveal>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-            {featuredRooms.map((room) => (
-              <article
-                key={room.id}
-                className="bg-[#F8F5EF] border border-[#E9DDCC] rounded-sm overflow-hidden flex flex-col"
-              >
-                <div className="aspect-[4/3]">
-                  <SmartImage mediaId={room.imageId} lang={lang} className="w-full h-full" />
-                </div>
-                <div className="p-6 flex-1 flex flex-col justify-between space-y-5">
-                  <div className="space-y-3">
-                    <div className="flex flex-wrap items-center gap-2 text-xs text-[#252522]/65 tabular-nums">
-                      <span>{room.number}</span>
-                      <span aria-hidden="true">·</span>
-                      <span>{t.rooms.amenityBath}</span>
-                      <span aria-hidden="true">·</span>
-                      <span>{t.rooms.amenityAc}</span>
-                      <span aria-hidden="true">·</span>
-                      <span>{t.rooms.amenityLinens}</span>
-                    </div>
-                    <h3 className="font-editorial text-2xl font-semibold text-[#252522]">
-                      {room.name[lang]}
-                    </h3>
-                    <p className="text-sm leading-relaxed text-[#252522]/75">
-                      {room.shortDescription[lang]}
-                    </p>
-                  </div>
-
-                  <div className="pt-4 border-t border-[#E9DDCC] flex items-center justify-between gap-4">
+          <div className="space-y-24 md:space-y-36">
+            {featuredRooms.map((room, idx) => {
+              const flip = idx % 2 === 1;
+              return (
+                <article key={room.id} className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+                  <div className={`lg:col-span-7 ${flip ? 'lg:order-2' : ''}`}>
                     <button
                       type="button"
                       onClick={() => onNavigate('room-detail', room.slug)}
-                      className="text-sm font-medium text-[#252522] hover:text-[#B66D4B] transition-colors"
+                      aria-label={room.name[lang]}
+                      className="img-zoom block w-full text-start rounded-sm"
                     >
-                      {t.rooms.discoverRoom}
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => onOpenBooking(room.id)}
-                      className="text-sm font-medium text-[#B66D4B] hover:underline underline-offset-4"
-                    >
-                      {t.rooms.bookThisRoom}
+                      <ImageReveal className={`aspect-[4/3] ${idx === 1 ? 'lg:aspect-[5/4]' : ''}`} parallax={30}>
+                        <SmartImage mediaId={room.imageId} lang={lang} className="w-full h-full" />
+                      </ImageReveal>
                     </button>
                   </div>
-                </div>
-              </article>
-            ))}
+                  <div className={`lg:col-span-4 space-y-5 ${flip ? 'lg:order-1 lg:col-start-2' : 'lg:col-start-9'}`}>
+                    <Reveal>
+                      <span className="font-editorial text-7xl md:text-8xl leading-none text-[#B66D4B]/25 tabular-nums">{room.number}</span>
+                    </Reveal>
+                    <Reveal delay={0.05}>
+                      <p className="eyebrow !text-[#252522]/60 !tracking-[0.2em] flex flex-wrap gap-x-2">
+                        <span>{t.rooms.amenityBath}</span><span aria-hidden="true">·</span>
+                        <span>{t.rooms.amenityAc}</span><span aria-hidden="true">·</span>
+                        <span>{t.rooms.amenityLinens}</span>
+                      </p>
+                    </Reveal>
+                    <h3 className="display-md"><SplitReveal text={room.name[lang]} /></h3>
+                    <Reveal delay={0.1}><p className="text-base leading-relaxed text-[#252522]/75">{room.shortDescription[lang]}</p></Reveal>
+                    <Reveal delay={0.15}>
+                      <div className="flex flex-wrap items-center gap-x-6 gap-y-4 pt-2">
+                        <button type="button" onClick={() => onNavigate('room-detail', room.slug)} className="link-underline inline-flex items-center gap-2 text-sm font-semibold tracking-wide">
+                          {t.rooms.discoverRoom}
+                          <ArrowRight className="w-4 h-4 rtl:rotate-180" aria-hidden="true" />
+                        </button>
+                        <button type="button" onClick={() => onOpenBooking(room.id)} className="btn btn-primary !py-3 !px-6 !text-[11px]">
+                          {t.rooms.bookThisRoom}
+                          <ArrowRight className="btn-arrow w-4 h-4" aria-hidden="true" />
+                        </button>
+                      </div>
+                    </Reveal>
+                  </div>
+                </article>
+              );
+            })}
           </div>
         </div>
       </section>
 
-      {/* 5. Restaurant & Moroccan Gastronomy Section */}
-      <section className="py-20 md:py-28 bg-[#424B37] text-[#F8F5EF]">
-        <div className="max-w-7xl mx-auto px-5 sm:px-8 grid grid-cols-1 lg:grid-cols-12 gap-12 items-stretch">
+      {/* 5. Restaurant & Moroccan gastronomy */}
+      <section className="relative py-24 md:py-36 bg-[#424B37] text-[#F8F5EF] overflow-hidden">
+        <div aria-hidden="true" className="absolute -top-32 -end-32 w-[28rem] h-[28rem] rounded-full bg-[#B66D4B]/15 blur-3xl" />
+        <div className="relative max-w-7xl mx-auto px-5 sm:px-8 grid grid-cols-1 lg:grid-cols-12 gap-14 items-center">
           <div className="lg:col-span-6 order-2 lg:order-1">
-            <SmartImage
-              mediaId="moroccanTable"
-              lang={lang}
-              showEditorialNote
-              className="w-full h-full min-h-[340px] lg:min-h-[440px] rounded-sm"
-            />
+            <ImageReveal className="aspect-[4/5] rounded-sm lg:rounded-e-[8rem]">
+              <SmartImage mediaId="moroccanTable" lang={lang} className="w-full h-full" />
+            </ImageReveal>
           </div>
-          <div className="lg:col-span-6 order-1 lg:order-2 flex flex-col justify-center space-y-6">
-            <p className="text-xs font-semibold tracking-wider text-[#E9DDCC]">
-              {sec.diningKicker}
-            </p>
-            <h2 className="font-editorial text-3xl sm:text-4xl md:text-[42px] leading-[1.15] font-semibold text-balance">
-              {sec.diningTitle}
-            </h2>
-            <p className="text-base leading-relaxed text-[#F8F5EF]/85">{sec.diningBody}</p>
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-6 pt-2 border-t border-[#F8F5EF]/15 text-sm">
-              <div>
-                <p className="font-editorial text-xl text-[#E9DDCC]">
-                  {t.restaurant.highlights[0].title}
-                </p>
-              </div>
-              <div>
-                <p className="font-editorial text-xl text-[#E9DDCC]">
-                  {t.restaurant.highlights[1].title}
-                </p>
-              </div>
-              <div>
-                <p className="font-editorial text-xl text-[#E9DDCC]">
-                  {t.restaurant.highlights[2].title}
-                </p>
-              </div>
-            </div>
-            <div className="pt-2">
-              <button
-                type="button"
-                onClick={() => onNavigate('restaurant')}
-                className="px-6 py-3 bg-[#B66D4B] text-[#F8F5EF] text-sm font-medium rounded-sm hover:bg-[#9E5B3C] transition-colors"
-              >
+          <div className="lg:col-span-5 lg:col-start-8 order-1 lg:order-2 space-y-7">
+            <Reveal><p className="eyebrow !text-[#E9DDCC]">{sec.diningKicker}</p></Reveal>
+            <h2 className="display-md text-balance"><SplitReveal text={sec.diningTitle} /></h2>
+            <Reveal delay={0.1}><p className="text-base leading-relaxed text-[#F8F5EF]/85">{sec.diningBody}</p></Reveal>
+            <ul className="border-t border-[#F8F5EF]/15">
+              {[0, 1, 2].map((i) => (
+                <Reveal as="li" key={i} delay={0.08 * i} className="flex items-baseline gap-5 py-4 border-b border-[#F8F5EF]/15">
+                  <span className="font-editorial text-sm text-[#E9DDCC]/60 tabular-nums">0{i + 1}</span>
+                  <span className="font-editorial text-2xl text-[#E9DDCC]">{t.restaurant.highlights[i].title}</span>
+                </Reveal>
+              ))}
+            </ul>
+            <Reveal delay={0.2}>
+              <button type="button" onClick={() => onNavigate('restaurant')} className="btn btn-primary">
                 {sec.diningCta}
+                <ArrowRight className="btn-arrow w-4 h-4" aria-hidden="true" />
               </button>
-            </div>
+            </Reveal>
           </div>
         </div>
       </section>
 
-      {/* 6. Experiences & Activities Section */}
-      <section className="py-20 md:py-28 bg-[#F8F5EF]">
+      {/* 6. Cinematic full-width band (Dadès Valley) */}
+      <CinemaBand lang={lang} label={h.locationLine} />
+
+      {/* 7. Experiences: staggered asymmetric image cards */}
+      <section className="py-24 md:py-36 bg-[#F8F5EF] grain">
+        <div className="max-w-7xl mx-auto px-5 sm:px-8">
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-8 mb-16">
+            <div className="max-w-2xl space-y-4">
+              <Reveal><p className="eyebrow">{sec.expKicker}</p></Reveal>
+              <h2 className="display-lg text-balance"><SplitReveal text={sec.expTitle} /></h2>
+              <Reveal delay={0.1}><p className="text-base text-[#252522]/75">{sec.expSubtitle}</p></Reveal>
+            </div>
+            <Reveal>
+              <button type="button" onClick={() => onNavigate('experiences')} className="link-underline inline-flex items-center gap-2 text-sm font-semibold tracking-wide whitespace-nowrap">
+                {sec.expCta}
+                <ArrowRight className="w-4 h-4 rtl:rotate-180" aria-hidden="true" />
+              </button>
+            </Reveal>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-12 gap-6 md:gap-8">
+            {featuredExperiences.map((exp, idx) => {
+              const layout = [
+                'md:col-span-7 aspect-[4/3]',
+                'md:col-span-5 md:mt-24 aspect-[4/5]',
+                'md:col-span-5 md:-mt-12 aspect-[4/5]',
+                'md:col-span-7 md:mt-12 aspect-[4/3]',
+              ][idx] ?? 'md:col-span-6 aspect-[4/3]';
+              return (
+                <Reveal key={exp.id} className={layout.split(' ').filter((c) => c.startsWith('md:col') || c.startsWith('md:mt') || c.startsWith('md:-mt')).join(' ')}>
+                  <button
+                    type="button"
+                    onClick={() => onNavigate('experiences')}
+                    className={`img-zoom group relative block w-full text-start rounded-sm overflow-hidden ${layout.split(' ').find((c) => c.startsWith('aspect'))}`}
+                  >
+                    <SmartImage mediaId={exp.imageId} lang={lang} className="absolute inset-0 w-full h-full" />
+                    <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-[#252522]/85 via-[#252522]/10 to-transparent transition-opacity duration-700 group-hover:from-[#252522]/90" />
+                    <div className="absolute inset-x-0 bottom-0 p-6 md:p-8 text-[#F8F5EF] space-y-2 transition-transform duration-700 ease-[cubic-bezier(.22,1,.36,1)] group-hover:-translate-y-1">
+                      <span className="eyebrow !text-[#E9DDCC] tabular-nums">{exp.number} · {exp.subtitle[lang]}</span>
+                      <h3 className="font-editorial text-2xl md:text-4xl leading-tight">{exp.title[lang]}</h3>
+                      <p className="text-sm leading-relaxed text-[#F8F5EF]/80 max-w-md md:max-h-0 md:opacity-0 md:group-hover:max-h-40 md:group-hover:opacity-100 md:group-focus-visible:max-h-40 md:group-focus-visible:opacity-100 overflow-hidden transition-[max-height,opacity] duration-700">
+                        {exp.description[lang]}
+                      </p>
+                    </div>
+                  </button>
+                </Reveal>
+              );
+            })}
+          </div>
+        </div>
+      </section>
+
+      {/* 8. Gallery preview: varied ratios */}
+      <section className="py-24 md:py-32 bg-[#E9DDCC]/40">
         <div className="max-w-7xl mx-auto px-5 sm:px-8 space-y-12">
-          <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
-            <div className="max-w-2xl space-y-3">
-              <p className="text-xs font-semibold tracking-wider text-[#B66D4B]">
-                {sec.expKicker}
-              </p>
-              <h2 className="font-editorial text-3xl sm:text-4xl font-semibold text-[#252522] text-balance">
-                {sec.expTitle}
-              </h2>
-              <p className="text-base text-[#252522]/75">{sec.expSubtitle}</p>
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-6">
+            <div className="space-y-3">
+              <Reveal><p className="eyebrow">{sec.galleryKicker}</p></Reveal>
+              <h2 className="display-md"><SplitReveal text={sec.galleryTitle} /></h2>
             </div>
-            <button
-              type="button"
-              onClick={() => onNavigate('experiences')}
-              className="inline-flex items-center gap-2 text-sm font-medium text-[#252522] border-b border-[#B66D4B] pb-1 hover:text-[#B66D4B] transition-colors self-start md:self-auto whitespace-nowrap"
-            >
-              <span>{sec.expCta}</span>
-              <ArrowRight className="w-4 h-4 rtl:rotate-180" />
-            </button>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-            {featuredExperiences.map((exp, idx) => (
-              <article
-                key={exp.id}
-                className={`border border-[#E9DDCC] rounded-sm overflow-hidden bg-white grid grid-cols-1 sm:grid-cols-12 ${
-                  idx === 0 ? 'md:col-span-2' : ''
-                }`}
-              >
-                <div className={idx === 0 ? 'sm:col-span-6 aspect-[4/3] sm:aspect-auto' : 'sm:col-span-5 aspect-[4/3] sm:aspect-auto'}>
-                  <SmartImage mediaId={exp.imageId} lang={lang} className="w-full h-full min-h-[220px]" />
-                </div>
-                <div className={`${idx === 0 ? 'sm:col-span-6 p-7 md:p-10' : 'sm:col-span-7 p-6'} flex flex-col justify-center space-y-3`}>
-                  <span className="text-xs font-medium text-[#B66D4B] tabular-nums">
-                    {exp.number} · {exp.subtitle[lang]}
-                  </span>
-                  <h3 className="font-editorial text-2xl sm:text-[26px] font-semibold text-[#252522]">
-                    {exp.title[lang]}
-                  </h3>
-                  <p className="text-sm leading-relaxed text-[#252522]/75">
-                    {exp.description[lang]}
-                  </p>
-                </div>
-              </article>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* 7. Stunning Image Gallery Preview */}
-      <section className="py-20 md:py-24 bg-[#E9DDCC]/35 border-y border-[#E9DDCC]">
-        <div className="max-w-7xl mx-auto px-5 sm:px-8 space-y-10">
-          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
-            <div className="space-y-2">
-              <p className="text-xs font-semibold tracking-wider text-[#B66D4B]">
-                {sec.galleryKicker}
-              </p>
-              <h2 className="font-editorial text-3xl sm:text-4xl font-semibold text-[#252522]">
-                {sec.galleryTitle}
-              </h2>
-            </div>
-            <button
-              type="button"
-              onClick={() => onNavigate('gallery')}
-              className="inline-flex items-center gap-2 text-sm font-medium text-[#252522] border-b border-[#B66D4B] pb-1 hover:text-[#B66D4B] transition-colors self-start sm:self-auto"
-            >
-              <span>{sec.galleryCta}</span>
-              <ArrowRight className="w-4 h-4 rtl:rotate-180" />
-            </button>
-          </div>
-
-          <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
-            {['terracePool', 'dadesGorges', 'roomTadelakt', 'moroccanTable'].map((id) => (
-              <button
-                key={id}
-                type="button"
-                onClick={() => onNavigate('gallery')}
-                className="group aspect-[4/3] rounded-sm overflow-hidden border border-[#E9DDCC] text-start focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#B66D4B]"
-              >
-                <SmartImage
-                  mediaId={id}
-                  lang={lang}
-                  className="w-full h-full"
-                  imgClassName="w-full h-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
-                />
+            <Reveal>
+              <button type="button" onClick={() => onNavigate('gallery')} className="link-underline inline-flex items-center gap-2 text-sm font-semibold tracking-wide">
+                {sec.galleryCta}
+                <ArrowRight className="w-4 h-4 rtl:rotate-180" aria-hidden="true" />
               </button>
+            </Reveal>
+          </div>
+          <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 md:gap-5 items-start">
+            {[
+              { id: 'terracePool', cls: 'aspect-[3/4]' },
+              { id: 'dadesGorges', cls: 'aspect-square lg:mt-14' },
+              { id: 'roomTadelakt', cls: 'aspect-[4/5] lg:-mt-6' },
+              { id: 'moroccanTable', cls: 'aspect-[3/4] lg:mt-10' },
+            ].map((g, i) => (
+              <Reveal key={g.id} delay={i * 0.07}>
+                <button type="button" onClick={() => onNavigate('gallery')} className={`img-zoom relative block w-full ${g.cls} rounded-sm`}>
+                  <SmartImage mediaId={g.id} lang={lang} className="absolute inset-0 w-full h-full" />
+                </button>
+              </Reveal>
             ))}
           </div>
         </div>
       </section>
 
-      {/* 8. Verified Guest Feedback & Platforms */}
-      <section className="py-20 md:py-24 bg-[#F8F5EF]">
-        <div className="max-w-7xl mx-auto px-5 sm:px-8 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
-          <div className="lg:col-span-6 space-y-4">
-            <p className="text-xs font-semibold tracking-wider text-[#B66D4B]">
-              {sec.reviewsKicker}
-            </p>
-            <h2 className="font-editorial text-3xl sm:text-4xl font-semibold text-[#252522] text-balance">
-              {sec.reviewsTitle}
-            </h2>
-            <p className="text-base leading-relaxed text-[#252522]/75">{sec.reviewsBody}</p>
-            <div className="pt-2">
-              <button
-                type="button"
-                onClick={() => onNavigate('reviews')}
-                className="inline-flex items-center gap-2 text-sm font-medium text-[#252522] border-b border-[#B66D4B] pb-1 hover:text-[#B66D4B] transition-colors"
-              >
-                <span>{sec.reviewsCta}</span>
-                <ArrowRight className="w-4 h-4 rtl:rotate-180" />
-              </button>
-            </div>
-          </div>
-
-          <div className="lg:col-span-6 grid grid-cols-1 sm:grid-cols-3 gap-4">
-            {OFFICIAL_REVIEW_PLATFORMS.map((platform) => (
-              <a
-                key={platform.id}
-                href={platform.url}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="p-6 bg-white border border-[#E9DDCC] rounded-sm hover:border-[#B66D4B] transition-colors flex flex-col justify-between gap-4"
-              >
-                <div>
-                  <p className="font-editorial text-2xl font-semibold text-[#252522]">
-                    {platform.name}
-                  </p>
-                  <p className="text-xs text-[#252522]/70 mt-1">{platform.label[lang]}</p>
-                </div>
-                <span className="inline-flex items-center gap-1 text-xs font-medium text-[#B66D4B]">
-                  <span>{t.reviews.openPlatform}</span>
-                  <ArrowUpRight className="w-3.5 h-3.5" />
-                </span>
-              </a>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* 9. Location & Contact Section */}
-      <section className="py-20 md:py-24 bg-[#E9DDCC]/35 border-t border-[#E9DDCC]">
+      {/* 9. Guest feedback platforms (real links only) */}
+      <section className="py-24 md:py-32 bg-[#F8F5EF]">
         <div className="max-w-7xl mx-auto px-5 sm:px-8 grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
-          <div className="lg:col-span-5 space-y-6">
-            <p className="text-xs font-semibold tracking-wider text-[#B66D4B]">
-              {sec.locationKicker}
-            </p>
-            <h2 className="font-editorial text-3xl sm:text-4xl font-semibold text-[#252522]">
-              {sec.locationTitle}
-            </h2>
-            <p className="text-base leading-relaxed text-[#252522]/80">{sec.locationBody}</p>
-
-            <div className="space-y-3 pt-2 text-sm text-[#252522]">
-              <div className="flex items-start gap-3">
-                <MapPin className="w-4 h-4 text-[#B66D4B] mt-1 shrink-0" />
-                <div>
-                  <span className="block">{PROPERTY_INFO.address}</span>
-                  <span dir="ltr" className="text-xs text-[#252522]/65 tabular-nums">
-                    GPS: {PROPERTY_INFO.gps.display} · {PROPERTY_INFO.plusCode}
+          <div className="lg:col-span-5 space-y-6 lg:sticky lg:top-32">
+            <Reveal><p className="eyebrow">{sec.reviewsKicker}</p></Reveal>
+            <h2 className="display-md text-balance"><SplitReveal text={sec.reviewsTitle} /></h2>
+            <Reveal delay={0.1}><p className="text-base leading-relaxed text-[#252522]/75">{sec.reviewsBody}</p></Reveal>
+            <Reveal delay={0.15}>
+              <button type="button" onClick={() => onNavigate('reviews')} className="link-underline inline-flex items-center gap-2 text-sm font-semibold tracking-wide">
+                {sec.reviewsCta}
+                <ArrowRight className="w-4 h-4 rtl:rotate-180" aria-hidden="true" />
+              </button>
+            </Reveal>
+          </div>
+          <ul className="lg:col-span-7 border-t border-[#252522]/15">
+            {OFFICIAL_REVIEW_PLATFORMS.map((platform, i) => (
+              <Reveal as="li" key={platform.id} delay={i * 0.08} className="border-b border-[#252522]/15">
+                <a
+                  href={platform.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="group flex items-center justify-between gap-6 py-8 md:py-10 transition-[padding] duration-500 hover:ps-4"
+                >
+                  <div>
+                    <p className="font-editorial text-3xl md:text-5xl transition-colors duration-500 group-hover:text-[#B66D4B]">{platform.name}</p>
+                    <p className="text-sm text-[#252522]/65 mt-2">{platform.label[lang]}</p>
+                  </div>
+                  <span className="inline-flex items-center gap-2 text-xs font-semibold tracking-[0.14em] uppercase text-[#B66D4B] shrink-0">
+                    <span className="hidden sm:inline">{t.reviews.openPlatform}</span>
+                    <span className="grid place-items-center w-11 h-11 rounded-full border border-[#B66D4B]/40 transition-colors duration-500 group-hover:bg-[#B66D4B] group-hover:text-[#F8F5EF]">
+                      <ArrowUpRight className="w-4 h-4 transition-transform duration-500 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" aria-hidden="true" />
+                    </span>
                   </span>
+                </a>
+              </Reveal>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      {/* 10. Location & contact */}
+      <section className="py-24 md:py-32 bg-[#E9DDCC]/40">
+        <div className="max-w-7xl mx-auto px-5 sm:px-8 grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+          <div className="lg:col-span-5 space-y-7">
+            <Reveal><p className="eyebrow">{sec.locationKicker}</p></Reveal>
+            <h2 className="display-md"><SplitReveal text={sec.locationTitle} /></h2>
+            <Reveal delay={0.1}><p className="text-base leading-relaxed text-[#252522]/80">{sec.locationBody}</p></Reveal>
+
+            <Reveal delay={0.15}>
+              <div className="space-y-4 text-sm text-[#252522]">
+                <div className="flex items-start gap-3">
+                  <MapPin className="w-4 h-4 text-[#B66D4B] mt-1 shrink-0" aria-hidden="true" />
+                  <div>
+                    <span className="block">{PROPERTY_INFO.address}</span>
+                    <span dir="ltr" className="text-xs text-[#252522]/65 tabular-nums">GPS: {PROPERTY_INFO.gps.display} · {PROPERTY_INFO.plusCode}</span>
+                  </div>
+                </div>
+                <div className="flex items-center gap-3">
+                  <Phone className="w-4 h-4 text-[#B66D4B] shrink-0" aria-hidden="true" />
+                  <a href={PROPERTY_INFO.phoneHref} dir="ltr" className="link-underline tabular-nums">{PROPERTY_INFO.phoneDisplay}</a>
+                </div>
+                <div className="flex items-center gap-3">
+                  <Mail className="w-4 h-4 text-[#B66D4B] shrink-0" aria-hidden="true" />
+                  <a href={`mailto:${PROPERTY_INFO.email}`} className="link-underline">{PROPERTY_INFO.email}</a>
                 </div>
               </div>
-              <div className="flex items-center gap-3">
-                <Phone className="w-4 h-4 text-[#B66D4B] shrink-0" />
-                <a href={PROPERTY_INFO.phoneHref} dir="ltr" className="hover:text-[#B66D4B] tabular-nums">
-                  {PROPERTY_INFO.phoneDisplay}
-                </a>
-              </div>
-              <div className="flex items-center gap-3">
-                <Mail className="w-4 h-4 text-[#B66D4B] shrink-0" />
-                <a href={`mailto:${PROPERTY_INFO.email}`} className="hover:text-[#B66D4B]">
-                  {PROPERTY_INFO.email}
-                </a>
-              </div>
-            </div>
+            </Reveal>
 
-            <div className="flex flex-wrap gap-3 pt-3">
-              <a
-                href={PROPERTY_INFO.whatsappHref}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 px-5 py-3 bg-[#424B37] text-[#F8F5EF] text-sm font-medium rounded-sm hover:bg-[#333B2A] transition-colors"
-              >
-                <MessageCircle className="w-4 h-4" />
-                <span>{t.contact.whatsappButton}</span>
-              </a>
-              <button
-                type="button"
-                onClick={() => onNavigate('contact')}
-                className="px-5 py-3 border border-[#252522]/25 text-sm font-medium text-[#252522] rounded-sm hover:bg-[#252522] hover:text-[#F8F5EF] transition-colors"
-              >
-                {sec.locationCta}
-              </button>
-            </div>
+            <Reveal delay={0.2}>
+              <div className="flex flex-wrap gap-3 pt-2">
+                <a href={PROPERTY_INFO.whatsappHref} target="_blank" rel="noopener noreferrer" className="btn btn-dark relative">
+                  <span className="relative grid place-items-center">
+                    <span aria-hidden="true" className="absolute inline-flex w-5 h-5 rounded-full bg-[#B66D4B]/60 animate-ping motion-reduce:hidden" />
+                    <MessageCircle className="relative w-4 h-4" aria-hidden="true" />
+                  </span>
+                  {t.contact.whatsappButton}
+                </a>
+                <button type="button" onClick={() => onNavigate('contact')} className="btn border border-[#252522]/30 text-[#252522] hover:text-[#F8F5EF] [&::before]:bg-[#252522]">
+                  {sec.locationCta}
+                  <ArrowRight className="btn-arrow w-4 h-4" aria-hidden="true" />
+                </button>
+              </div>
+            </Reveal>
           </div>
 
-          <div className="lg:col-span-7">
-            <GoogleMapsLocation lang={lang} heightClassName="h-[360px] md:h-[420px]" />
-          </div>
+          <Reveal className="lg:col-span-7">
+            <div className="rounded-sm overflow-hidden shadow-[0_40px_80px_-50px_rgba(37,37,34,.6)]">
+              <GoogleMapsLocation lang={lang} heightClassName="h-[360px] md:h-[460px]" />
+            </div>
+          </Reveal>
         </div>
       </section>
 
-      {/* 10. Pre-Footer Direct Booking CTA */}
-      <section className="py-16 md:py-20 bg-[#252522] text-[#F8F5EF] border-b border-[#F8F5EF]/10">
-        <div className="max-w-5xl mx-auto px-5 sm:px-8 text-center space-y-5">
-          <p className="text-xs font-semibold tracking-wider text-[#E9DDCC]/80">
-            {sec.footerCtaKicker}
-          </p>
-          <h2 className="font-editorial text-3xl sm:text-5xl font-semibold text-balance">
-            {sec.footerCtaTitle}
-          </h2>
-          <p className="text-base text-[#E9DDCC]/85 max-w-2xl mx-auto">{sec.footerCtaBody}</p>
-          <div className="pt-3">
-            <button
-              type="button"
-              onClick={() => onOpenBooking()}
-              className="px-8 py-4 bg-[#B66D4B] text-[#F8F5EF] text-sm font-medium rounded-sm hover:bg-[#9E5B3C] transition-colors"
-            >
-              {sec.footerCtaButton}
-            </button>
-          </div>
-        </div>
-      </section>
+      {/* 11. Final immersive booking CTA */}
+      <FinalCta lang={lang} kicker={sec.footerCtaKicker} title={sec.footerCtaTitle} body={sec.footerCtaBody} button={sec.footerCtaButton} onBook={() => onOpenBooking()} />
     </div>
+  );
+};
+
+/** Full-width parallax image band with a centered location line. */
+const CinemaBand: React.FC<{ lang: Language; label: string }> = ({ lang, label }) => {
+  const ref = useRef<HTMLElement>(null);
+  const reduce = useReducedMotion();
+  const { scrollYProgress } = useScroll({ target: ref, offset: ['start end', 'end start'] });
+  const y = useTransform(scrollYProgress, [0, 1], ['-12%', '12%']);
+  return (
+    <section ref={ref} className="relative h-[70svh] min-h-[420px] overflow-hidden bg-[#252522]">
+      <motion.div className="absolute inset-x-0 -inset-y-[14%] will-change-transform" style={reduce ? undefined : { y }}>
+        <SmartImage mediaId="dadesGorges" lang={lang} className="w-full h-full" />
+      </motion.div>
+      <div aria-hidden="true" className="absolute inset-0 bg-[#252522]/45" />
+      <div className="relative h-full grid place-items-center px-6 text-center">
+        <p className="display-md text-[#F8F5EF] max-w-3xl text-balance">
+          <SplitReveal text={label} />
+        </p>
+      </div>
+    </section>
+  );
+};
+
+/** Closing booking call-to-action over a parallax photograph. */
+const FinalCta: React.FC<{
+  lang: Language;
+  kicker: string;
+  title: string;
+  body: string;
+  button: string;
+  onBook: () => void;
+}> = ({ lang, kicker, title, body, button, onBook }) => {
+  const ref = useRef<HTMLElement>(null);
+  const reduce = useReducedMotion();
+  const { scrollYProgress } = useScroll({ target: ref, offset: ['start end', 'end end'] });
+  const y = useTransform(scrollYProgress, [0, 1], ['-10%', '0%']);
+  return (
+    <section ref={ref} className="relative overflow-hidden bg-[#252522] text-[#F8F5EF]">
+      <motion.div aria-hidden="true" className="absolute inset-x-0 -inset-y-[10%] opacity-45 will-change-transform" style={reduce ? undefined : { y }}>
+        <SmartImage mediaId="heroValley" lang={lang} className="w-full h-full" />
+      </motion.div>
+      <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-b from-[#252522] via-[#252522]/60 to-[#252522]/80" />
+      <div className="relative max-w-4xl mx-auto px-5 sm:px-8 py-32 md:py-48 text-center space-y-7">
+        <Reveal><p className="eyebrow !text-[#E9DDCC]">{kicker}</p></Reveal>
+        <h2 className="display-lg text-balance"><SplitReveal text={title} /></h2>
+        <Reveal delay={0.1}><p className="text-base md:text-lg text-[#E9DDCC]/85 max-w-2xl mx-auto">{body}</p></Reveal>
+        <Reveal delay={0.2}>
+          <Magnetic>
+            <button type="button" onClick={onBook} className="btn btn-primary !px-10 !py-5">
+              {button}
+              <ArrowRight className="btn-arrow w-4 h-4" aria-hidden="true" />
+            </button>
+          </Magnetic>
+        </Reveal>
+      </div>
+    </section>
   );
 };
