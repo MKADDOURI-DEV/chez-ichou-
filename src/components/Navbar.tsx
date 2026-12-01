@@ -1,7 +1,9 @@
 import React, { useEffect, useState } from 'react';
-import { Menu, X } from 'lucide-react';
+import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
+import { ArrowRight, Menu, X } from 'lucide-react';
 import { TRANSLATIONS } from '../data/translations';
 import { Language, PageRoute } from '../types';
+import { EASE } from './motion/primitives';
 
 interface NavbarProps {
   lang: Language;
@@ -20,6 +22,7 @@ export const Navbar: React.FC<NavbarProps> = ({
 }) => {
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
+  const reduce = useReducedMotion();
   const t = TRANSLATIONS[lang].nav;
 
   useEffect(() => {
@@ -28,6 +31,19 @@ export const Navbar: React.FC<NavbarProps> = ({
     window.addEventListener('scroll', onScroll, { passive: true });
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
+
+  // Lock page scroll + Escape to close while the mobile menu is open
+  useEffect(() => {
+    if (!mobileOpen) return;
+    const prev = document.documentElement.style.overflow;
+    document.documentElement.style.overflow = 'hidden';
+    const onKey = (e: KeyboardEvent) => e.key === 'Escape' && setMobileOpen(false);
+    window.addEventListener('keydown', onKey);
+    return () => {
+      document.documentElement.style.overflow = prev;
+      window.removeEventListener('keydown', onKey);
+    };
+  }, [mobileOpen]);
 
   const isTransparentHero = currentRoute === 'home' && !scrolled && !mobileOpen;
 
@@ -59,76 +75,83 @@ export const Navbar: React.FC<NavbarProps> = ({
   return (
     <>
       <header
-        className={`fixed top-0 inset-x-0 z-40 transition-colors duration-200 ${
+        className={`fixed top-0 inset-x-0 z-40 transition-[background-color,color,box-shadow,border-color] duration-500 border-b ${
           isTransparentHero
-            ? 'bg-gradient-to-b from-[#252522]/65 to-transparent text-[#F8F5EF]'
-            : 'bg-[#F8F5EF]/95 backdrop-blur-md text-[#252522] border-b border-[#E9DDCC]'
+            ? 'bg-gradient-to-b from-[#252522]/60 to-transparent text-[#F8F5EF] border-transparent'
+            : 'bg-[#F8F5EF]/92 backdrop-blur-md text-[#252522] border-[#E9DDCC] shadow-[0_1px_30px_-18px_rgba(37,37,34,.5)]'
         }`}
       >
-        <div className="max-w-7xl mx-auto px-5 sm:px-8 h-16 md:h-20 flex items-center justify-between gap-8">
-          {/* Zone 1: Single-line Brand Wordmark */}
+        <div
+          className={`max-w-7xl mx-auto px-5 sm:px-8 flex items-center justify-between gap-8 transition-[height] duration-500 ${
+            isTransparentHero ? 'h-20 md:h-24' : 'h-16 md:h-[72px]'
+          }`}
+        >
           <button
             type="button"
             onClick={() => handleLinkClick('home')}
-            className="font-editorial text-2xl md:text-[28px] font-semibold tracking-tight whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#B66D4B] rounded-sm"
+            className="font-editorial text-2xl md:text-[30px] font-semibold tracking-tight whitespace-nowrap shrink-0 rounded-sm"
           >
             Chez Ichou
           </button>
 
-          {/* Zone 2: Single-line Navigation Links */}
-          <nav
-            aria-label="Primary"
-            className="hidden lg:flex items-center gap-6 text-[14px] font-medium"
-          >
+          <nav aria-label="Primary" className="hidden lg:flex items-center gap-8 text-[13px] font-medium tracking-wide">
             {desktopLinks.map((item) => {
               const active =
-                currentRoute === item.route ||
-                (item.route === 'rooms' && currentRoute === 'room-detail');
+                currentRoute === item.route || (item.route === 'rooms' && currentRoute === 'room-detail');
               return (
                 <button
                   key={item.route}
                   type="button"
                   onClick={() => handleLinkClick(item.route)}
-                  className={`relative py-1 whitespace-nowrap shrink-0 transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#B66D4B] rounded-sm ${
-                    active
-                      ? isTransparentHero
-                        ? 'text-[#F8F5EF] underline underline-offset-8 decoration-[#B66D4B] decoration-2'
-                        : 'text-[#B66D4B] underline underline-offset-8 decoration-[#B66D4B] decoration-2'
-                      : isTransparentHero
-                        ? 'text-[#F8F5EF]/85 hover:text-[#F8F5EF]'
-                        : 'text-[#252522]/80 hover:text-[#252522]'
+                  aria-current={active ? 'page' : undefined}
+                  className={`relative py-2 whitespace-nowrap shrink-0 rounded-sm transition-colors duration-300 group ${
+                    active ? '' : 'opacity-80 hover:opacity-100'
                   }`}
                 >
                   {item.label}
+                  <span
+                    aria-hidden="true"
+                    className="absolute inset-x-0 bottom-0 h-px bg-current origin-right scale-x-0 transition-transform duration-500 ease-[cubic-bezier(.22,1,.36,1)] group-hover:scale-x-100 group-hover:origin-left"
+                  />
+                  {active && (
+                    <motion.span
+                      layoutId="nav-active"
+                      aria-hidden="true"
+                      className="absolute inset-x-0 -bottom-px h-[2px] bg-[#B66D4B]"
+                      transition={{ duration: reduce ? 0 : 0.5, ease: EASE }}
+                    />
+                  )}
                 </button>
               );
             })}
           </nav>
 
-          {/* Zone 3: Language Switcher + 1 Primary Action */}
           <div className="flex items-center gap-4 shrink-0">
             <div
               role="group"
               aria-label="Language"
-              className={`hidden sm:flex items-center gap-1.5 text-xs font-medium ${
-                isTransparentHero ? 'text-[#F8F5EF]/80' : 'text-[#252522]/70'
-              }`}
+              className="hidden sm:flex items-center gap-1 text-xs font-medium"
             >
               {(['fr', 'en', 'ar'] as Language[]).map((code, idx) => (
                 <React.Fragment key={code}>
-                  {idx > 0 && <span aria-hidden="true" className="opacity-40">/</span>}
+                  {idx > 0 && <span aria-hidden="true" className="opacity-30">/</span>}
                   <button
                     type="button"
                     onClick={() => onLanguageChange(code)}
-                    className={`px-1 py-1 uppercase transition-colors whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#B66D4B] rounded-sm ${
-                      lang === code
-                        ? isTransparentHero
-                          ? 'text-[#F8F5EF] font-semibold underline underline-offset-4'
-                          : 'text-[#B66D4B] font-semibold underline underline-offset-4'
-                        : 'hover:opacity-100 opacity-75'
+                    aria-pressed={lang === code}
+                    className={`relative px-1.5 py-1 uppercase tracking-wider transition-opacity rounded-sm ${
+                      lang === code ? 'opacity-100 font-semibold' : 'opacity-60 hover:opacity-100'
                     }`}
                   >
-                    {code.toUpperCase()}
+                    {code}
+                    {lang === code && (
+                      <motion.span
+                        layoutId="lang-active"
+                        aria-hidden="true"
+                        className="absolute inset-x-1 -bottom-0.5 h-px bg-[#B66D4B]"
+                        transition={{ duration: reduce ? 0 : 0.4, ease: EASE }}
+                      />
+                    )}
                   </button>
                 </React.Fragment>
               ))}
@@ -137,9 +160,10 @@ export const Navbar: React.FC<NavbarProps> = ({
             <button
               type="button"
               onClick={onOpenBooking}
-              className="hidden sm:inline-flex items-center justify-center px-5 py-2.5 text-xs md:text-sm font-medium bg-[#B66D4B] text-[#F8F5EF] hover:bg-[#9E5B3C] transition-colors duration-150 whitespace-nowrap shrink-0 rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#B66D4B] focus-visible:ring-offset-2"
+              className="btn btn-primary hidden sm:inline-flex !py-3 !px-6 !text-[11px]"
             >
               {t.bookNow}
+              <ArrowRight className="btn-arrow w-4 h-4" aria-hidden="true" />
             </button>
 
             <button
@@ -147,91 +171,101 @@ export const Navbar: React.FC<NavbarProps> = ({
               onClick={() => setMobileOpen((v) => !v)}
               aria-label={mobileOpen ? t.close : t.menu}
               aria-expanded={mobileOpen}
-              className={`lg:hidden inline-flex items-center justify-center w-11 h-11 rounded-sm transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#B66D4B] ${
-                isTransparentHero
-                  ? 'text-[#F8F5EF] hover:bg-white/10'
-                  : 'text-[#252522] hover:bg-[#E9DDCC]/50'
-              }`}
+              className="lg:hidden inline-flex items-center justify-center w-11 h-11 rounded-full transition-colors hover:bg-current/10 active:scale-90"
             >
-              {mobileOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
+              <Menu className="w-5 h-5" />
             </button>
           </div>
         </div>
       </header>
 
-      {/* Mobile Navigation Drawer */}
-      {mobileOpen && (
-        <div className="fixed inset-0 z-50 lg:hidden bg-[#F8F5EF] text-[#252522] flex flex-col">
-          <div className="px-5 h-16 flex items-center justify-between border-b border-[#E9DDCC]">
-            <button
-              type="button"
-              onClick={() => handleLinkClick('home')}
-              className="font-editorial text-2xl font-semibold text-[#252522]"
-            >
-              Chez Ichou
-            </button>
-            <button
-              type="button"
-              onClick={() => setMobileOpen(false)}
-              aria-label={t.close}
-              className="w-11 h-11 inline-flex items-center justify-center text-[#252522]"
-            >
-              <X className="w-6 h-6" />
-            </button>
-          </div>
-
-          <nav className="flex-1 overflow-y-auto px-6 py-8 flex flex-col gap-2">
-            {mobileLinks.map((item) => {
-              const active = currentRoute === item.route;
-              return (
-                <button
-                  key={item.route}
-                  type="button"
-                  onClick={() => handleLinkClick(item.route)}
-                  className={`text-start py-3 px-2 font-editorial text-2xl border-b border-[#E9DDCC]/60 transition-colors ${
-                    active ? 'text-[#B66D4B] font-semibold' : 'text-[#252522]'
-                  }`}
-                >
-                  {item.label}
-                </button>
-              );
-            })}
-          </nav>
-
-          <div className="p-6 border-t border-[#E9DDCC] bg-[#E9DDCC]/30 space-y-4">
-            <div className="flex items-center justify-between">
-              <span className="text-xs text-[#252522]/70">FR / EN / AR</span>
-              <div className="flex items-center gap-2">
-                {(['fr', 'en', 'ar'] as Language[]).map((code) => (
-                  <button
-                    key={code}
-                    type="button"
-                    onClick={() => onLanguageChange(code)}
-                    className={`min-w-[44px] min-h-[40px] px-3 text-xs font-medium rounded-sm border transition-colors ${
-                      lang === code
-                        ? 'bg-[#252522] text-[#F8F5EF] border-[#252522]'
-                        : 'bg-[#F8F5EF] text-[#252522] border-[#E9DDCC]'
-                    }`}
-                  >
-                    {code.toUpperCase()}
-                  </button>
-                ))}
-              </div>
+      <AnimatePresence>
+        {mobileOpen && (
+          <motion.div
+            key="mobile-menu"
+            role="dialog"
+            aria-modal="true"
+            aria-label={t.menu}
+            className="fixed inset-0 z-50 lg:hidden bg-[#252522] text-[#F8F5EF] flex flex-col"
+            initial={{ clipPath: 'inset(0 0 100% 0)' }}
+            animate={{ clipPath: 'inset(0 0 0% 0)' }}
+            exit={{ clipPath: 'inset(0 0 100% 0)' }}
+            transition={{ duration: reduce ? 0.1 : 0.8, ease: EASE }}
+          >
+            <div className="px-5 h-16 flex items-center justify-between">
+              <span className="font-editorial text-2xl font-semibold">Chez Ichou</span>
+              <button
+                type="button"
+                onClick={() => setMobileOpen(false)}
+                aria-label={t.close}
+                className="w-11 h-11 inline-flex items-center justify-center rounded-full active:scale-90 transition-transform hover:bg-white/10"
+              >
+                <X className="w-6 h-6" />
+              </button>
             </div>
 
-            <button
-              type="button"
-              onClick={() => {
-                setMobileOpen(false);
-                onOpenBooking();
-              }}
-              className="w-full py-3.5 px-6 bg-[#B66D4B] text-[#F8F5EF] text-sm font-medium rounded-sm hover:bg-[#9E5B3C] transition-colors"
+            <motion.nav
+              className="flex-1 overflow-y-auto px-6 py-6 flex flex-col"
+              initial="hidden"
+              animate="show"
+              variants={{ hidden: {}, show: { transition: { staggerChildren: 0.06, delayChildren: 0.3 } } }}
             >
-              {t.bookNow}
-            </button>
-          </div>
-        </div>
-      )}
+              {mobileLinks.map((item) => {
+                const active = currentRoute === item.route;
+                return (
+                  <div key={item.route} className="overflow-hidden border-b border-white/10">
+                    <motion.button
+                      type="button"
+                      onClick={() => handleLinkClick(item.route)}
+                      aria-current={active ? 'page' : undefined}
+                      variants={{ hidden: { y: '100%' }, show: { y: 0, transition: { duration: 0.8, ease: EASE } } }}
+                      className={`w-full text-start py-3.5 font-editorial text-[2rem] leading-tight transition-colors ${
+                        active ? 'text-[#B66D4B]' : 'text-[#F8F5EF] active:text-[#B66D4B]'
+                      }`}
+                    >
+                      {item.label}
+                    </motion.button>
+                  </div>
+                );
+              })}
+            </motion.nav>
+
+            <div className="p-6 border-t border-white/10 space-y-4 pb-[max(1.5rem,env(safe-area-inset-bottom))]">
+              <div className="flex items-center justify-between">
+                <span className="eyebrow !text-[#E9DDCC]">FR / EN / AR</span>
+                <div className="flex items-center gap-2">
+                  {(['fr', 'en', 'ar'] as Language[]).map((code) => (
+                    <button
+                      key={code}
+                      type="button"
+                      onClick={() => onLanguageChange(code)}
+                      aria-pressed={lang === code}
+                      className={`min-w-[44px] min-h-[44px] px-3 text-xs font-medium rounded-full border transition-colors active:scale-95 ${
+                        lang === code
+                          ? 'bg-[#F8F5EF] text-[#252522] border-[#F8F5EF]'
+                          : 'border-white/30 text-[#F8F5EF]'
+                      }`}
+                    >
+                      {code.toUpperCase()}
+                    </button>
+                  ))}
+                </div>
+              </div>
+              <button
+                type="button"
+                onClick={() => {
+                  setMobileOpen(false);
+                  onOpenBooking();
+                }}
+                className="btn btn-primary w-full justify-center"
+              >
+                {t.bookNow}
+                <ArrowRight className="btn-arrow w-4 h-4" aria-hidden="true" />
+              </button>
+            </div>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </>
   );
 };

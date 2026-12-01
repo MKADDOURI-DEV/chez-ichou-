@@ -4,7 +4,7 @@ import { EASE } from './primitives';
 
 const KEY = 'ichou-loaded';
 
-function alreadyLoaded(): boolean {
+export function alreadyLoaded(): boolean {
   try {
     return sessionStorage.getItem(KEY) === '1';
   } catch {

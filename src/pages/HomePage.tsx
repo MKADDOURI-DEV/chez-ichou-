@@ -1,4 +1,7 @@
-import React from 'react';
+import React, { useRef, useState } from 'react';
+import { motion, useReducedMotion, useScroll, useTransform } from 'motion/react';
+import { alreadyLoaded } from '../components/motion/Loader';
+import { EASE, Magnetic, SplitReveal } from '../components/motion/primitives';
 import { ArrowRight, ArrowUpRight, Mail, MapPin, MessageCircle, Phone } from 'lucide-react';
 import { BookingBar } from '../components/BookingBar';
 import { GoogleMapsLocation } from '../components/GoogleMapsLocation';
@@ -33,11 +36,20 @@ export const HomePage: React.FC<HomePageProps> = ({
   const featuredRooms = ROOMS_DATA.slice(0, 3);
   const featuredExperiences = EXPERIENCES_DATA.slice(0, 4);
 
+  const reduce = useReducedMotion();
+  const heroRef = useRef<HTMLElement>(null);
+  const { scrollYProgress } = useScroll({ target: heroRef, offset: ['start start', 'end start'] });
+  const bgY = useTransform(scrollYProgress, [0, 1], ['0%', '18%']);
+  const bgScale = useTransform(scrollYProgress, [0, 1], [1.08, 1.2]);
+  const textOpacity = useTransform(scrollYProgress, [0, 0.6], [1, 0]);
+  // Wait for the branded loader on first visit of the session
+  const [introDelay] = useState(() => (alreadyLoaded() ? 0.15 : 1.9));
+
   return (
     <div>
-      {/* 1. Full-Screen Hero Section */}
-      <section className="relative min-h-[88vh] flex items-end bg-[#252522] text-[#F8F5EF] overflow-hidden">
-        <div className="absolute inset-0">
+      {/* 1. Cinematic Hero */}
+      <section ref={heroRef} className="relative min-h-[100svh] flex items-end bg-[#252522] text-[#F8F5EF] overflow-hidden">
+        <motion.div className="absolute inset-0 will-change-transform" style={reduce ? undefined : { y: bgY, scale: bgScale }}>
           <SmartImage
             mediaId="heroValley"
             lang={lang}
@@ -45,41 +57,69 @@ export const HomePage: React.FC<HomePageProps> = ({
             className="w-full h-full"
             imgClassName="w-full h-full object-cover object-center"
           />
-          <div className="absolute inset-0 bg-gradient-to-t from-[#252522]/85 via-[#252522]/35 to-[#252522]/40" />
-        </div>
+        </motion.div>
+        <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-[#252522]/90 via-[#252522]/30 to-[#252522]/55" />
+        <div aria-hidden="true" className="absolute inset-0 bg-[radial-gradient(ellipse_at_30%_80%,rgba(182,109,75,.22),transparent_60%)]" />
 
-        <div className="relative z-10 max-w-7xl mx-auto w-full px-5 sm:px-8 pt-32 pb-14 md:pb-20">
-          <div className="max-w-3xl space-y-6">
-            <p className="text-xs sm:text-sm font-medium tracking-wide text-[#E9DDCC]">
+        <motion.div
+          className="relative z-10 max-w-7xl mx-auto w-full px-5 sm:px-8 pt-36 pb-28 md:pb-32"
+          style={reduce ? undefined : { opacity: textOpacity }}
+        >
+          <div className="max-w-4xl space-y-7">
+            <motion.p
+              className="eyebrow !text-[#E9DDCC]"
+              initial={reduce ? false : { opacity: 0, y: 12 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.9, ease: EASE, delay: introDelay }}
+            >
               {h.locationLine}
-            </p>
+            </motion.p>
 
-            <h1 className="font-editorial text-[clamp(2.35rem,4.6vw,4.25rem)] leading-[1.08] font-semibold tracking-tight text-balance text-[#F8F5EF]">
-              {h.headline}
+            <h1 className="display-lg text-balance text-[#F8F5EF]">
+              <SplitReveal text={h.headline} immediate delay={introDelay + 0.1} />
             </h1>
 
-            <p className="text-base sm:text-lg leading-relaxed text-[#F8F5EF]/90 max-w-2xl">
+            <motion.p
+              className="text-base sm:text-lg leading-relaxed text-[#F8F5EF]/85 max-w-2xl"
+              initial={reduce ? false : { opacity: 0, y: 16 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 1, ease: EASE, delay: introDelay + 0.7 }}
+            >
               {h.subtitle}
-            </p>
+            </motion.p>
 
-            <div className="flex flex-wrap items-center gap-4 pt-2">
-              <button
-                type="button"
-                onClick={() => onOpenBooking()}
-                className="px-6 py-3.5 bg-[#B66D4B] text-[#F8F5EF] text-sm font-medium rounded-sm hover:bg-[#9E5B3C] transition-colors whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F8F5EF]"
-              >
-                {h.ctaBook}
-              </button>
-              <button
-                type="button"
-                onClick={() => onNavigate('rooms')}
-                className="px-6 py-3.5 bg-[#F8F5EF]/10 backdrop-blur-sm border border-[#F8F5EF]/45 text-[#F8F5EF] text-sm font-medium rounded-sm hover:bg-[#F8F5EF] hover:text-[#252522] transition-colors whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F8F5EF]"
-              >
+            <motion.div
+              className="flex flex-wrap items-center gap-4 pt-2"
+              initial={reduce ? false : { opacity: 0, y: 16 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 1, ease: EASE, delay: introDelay + 0.9 }}
+            >
+              <Magnetic>
+                <button type="button" onClick={() => onOpenBooking()} className="btn btn-primary">
+                  {h.ctaBook}
+                  <ArrowRight className="btn-arrow w-4 h-4" aria-hidden="true" />
+                </button>
+              </Magnetic>
+              <button type="button" onClick={() => onNavigate('rooms')} className="btn btn-ghost">
                 {h.ctaRooms}
+                <ArrowRight className="btn-arrow w-4 h-4" aria-hidden="true" />
               </button>
-            </div>
+            </motion.div>
           </div>
-        </div>
+        </motion.div>
+
+        <motion.div
+          aria-hidden="true"
+          className="absolute bottom-6 left-1/2 -translate-x-1/2 z-10 flex flex-col items-center gap-3 text-[#F8F5EF]/70"
+          initial={reduce ? false : { opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ delay: introDelay + 1.4, duration: 1 }}
+        >
+          <span className="eyebrow !text-[#F8F5EF]/70 !tracking-[0.35em]">Scroll</span>
+          <span className="relative block h-12 w-px overflow-hidden bg-white/20">
+            <span className="scroll-cue-line absolute inset-0 bg-[#F8F5EF]" />
+          </span>
+        </motion.div>
       </section>
 
       {/* 2. Integrated Booking Search Bar */}
