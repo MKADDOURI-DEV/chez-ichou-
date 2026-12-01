@@ -2,6 +2,9 @@ import { useCallback, useEffect, useState } from 'react';
 import { BookingModal } from './components/BookingModal';
 import { Footer } from './components/Footer';
 import { Navbar } from './components/Navbar';
+import { Loader } from './components/motion/Loader';
+import { PageTransition } from './components/motion/PageTransition';
+import { ScrollProgress } from './components/motion/primitives';
 import { TRANSLATIONS } from './data/translations';
 import { AboutPage } from './pages/AboutPage';
 import { ContactPage } from './pages/ContactPage';
@@ -187,7 +190,7 @@ export default function App() {
       }
       setRoute(nextRoute);
       if (nextRoomSlug) setRoomSlug(nextRoomSlug);
-      window.scrollTo({ top: 0, behavior: 'smooth' });
+      window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior });
     },
     [lang, roomSlug]
   );
@@ -229,6 +232,9 @@ export default function App() {
         </div>
       )}
 
+      <Loader />
+      <ScrollProgress />
+
       <Navbar
         lang={lang}
         currentRoute={route}
@@ -238,6 +244,7 @@ export default function App() {
       />
 
       <main className="flex-1">
+        <PageTransition routeKey={route === 'room-detail' ? `room-${roomSlug}` : route}>
         {route === 'home' && (
           <HomePage
             lang={lang}
@@ -272,6 +279,7 @@ export default function App() {
         {route === 'gallery' && <GalleryPage lang={lang} />}
         {route === 'reviews' && <ReviewsPage lang={lang} />}
         {route === 'contact' && <ContactPage lang={lang} />}
+        </PageTransition>
       </main>
 
       <Footer
