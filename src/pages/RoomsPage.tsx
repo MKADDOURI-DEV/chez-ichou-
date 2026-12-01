@@ -1,5 +1,7 @@
 import React from 'react';
-import { Bath, Check, Flame, Snowflake, Sparkles, Wifi } from 'lucide-react';
+import { ArrowRight, Bath, Check, Flame, Snowflake, Sparkles, Wifi } from 'lucide-react';
+import { PageHero } from '../components/PageHero';
+import { ImageReveal, Reveal, SplitReveal } from '../components/motion/primitives';
 import { SmartImage } from '../components/SmartImage';
 import { OFFICIAL_AMENITIES_AND_SERVICES, ROOMS_DATA } from '../data/hotelData';
 import { TRANSLATIONS } from '../data/translations';
@@ -11,158 +13,120 @@ interface RoomsPageProps {
   onBookRoom: (roomId: string) => void;
 }
 
-export const RoomsPage: React.FC<RoomsPageProps> = ({
-  lang,
-  onNavigate,
-  onBookRoom,
-}) => {
+export const RoomsPage: React.FC<RoomsPageProps> = ({ lang, onNavigate, onBookRoom }) => {
   const t = TRANSLATIONS[lang].rooms;
 
+  const amenityIcons = [
+    { Icon: Bath, label: t.amenityBath },
+    { Icon: Snowflake, label: t.amenityAc },
+    { Icon: Flame, label: t.amenityHeating },
+    { Icon: Wifi, label: t.amenityWifi },
+    { Icon: Sparkles, label: t.amenityLinens },
+  ];
+
   return (
-    <div className="pt-20 md:pt-24 bg-[#F8F5EF]">
-      {/* Page Header */}
-      <section className="py-14 md:py-20 border-b border-[#E9DDCC]">
-        <div className="max-w-7xl mx-auto px-5 sm:px-8 space-y-5">
-          <p className="text-xs font-semibold tracking-wider text-[#B66D4B]">{t.kicker}</p>
-          <h1 className="font-editorial text-4xl sm:text-5xl font-semibold text-[#252522] text-balance">
-            {t.title}
-          </h1>
-          <p className="text-base sm:text-lg text-[#252522]/80 max-w-2xl">{t.subtitle}</p>
-          <div className="p-4 bg-[#E9DDCC]/45 border border-[#E9DDCC] rounded-sm text-xs text-[#252522]/80 max-w-3xl space-y-1">
-            <p className="font-medium text-[#252522]">{t.directBookNotice}</p>
-            <p>{t.editableNotice}</p>
-          </div>
+    <div className="bg-[#F8F5EF]">
+      <PageHero lang={lang} mediaId="roomTadelakt" kicker={t.kicker} title={t.title} subtitle={t.subtitle} />
+
+      <section className="py-10 border-b border-[#E9DDCC] bg-[#E9DDCC]/40">
+        <div className="max-w-7xl mx-auto px-5 sm:px-8">
+          <Reveal>
+            <div className="p-5 bg-[#F8F5EF] border border-[#E9DDCC] rounded-sm text-sm text-[#252522]/80 max-w-3xl space-y-1">
+              <p className="font-medium text-[#252522]">{t.directBookNotice}</p>
+              <p className="text-xs">{t.editableNotice}</p>
+            </div>
+          </Reveal>
         </div>
       </section>
 
-      {/* Official Property Amenities & Services (from chezichou.com/amenities) */}
-      <section className="py-10 bg-[#E9DDCC]/30 border-b border-[#E9DDCC]">
-        <div className="max-w-7xl mx-auto px-5 sm:px-8 space-y-4">
-          <h2 className="font-editorial text-2xl font-semibold text-[#252522]">
-            {t.amenitiesSectionTitle}
-          </h2>
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-sm text-[#252522]/85">
-            {OFFICIAL_AMENITIES_AND_SERVICES.map((item) => (
-              <div key={item.id} className="flex items-center gap-2">
-                <Check className="w-4 h-4 text-[#B66D4B] shrink-0" />
+      <section className="py-20 md:py-28 border-b border-[#E9DDCC]">
+        <div className="max-w-7xl mx-auto px-5 sm:px-8 grid grid-cols-1 lg:grid-cols-12 gap-10">
+          <div className="lg:col-span-4">
+            <h2 className="display-md text-balance"><SplitReveal text={t.amenitiesSectionTitle} /></h2>
+          </div>
+          <ul className="lg:col-span-8 grid grid-cols-1 sm:grid-cols-2 gap-x-10">
+            {OFFICIAL_AMENITIES_AND_SERVICES.map((item, i) => (
+              <Reveal as="li" key={item.id} delay={(i % 6) * 0.04} className="flex items-center gap-3 py-3.5 border-b border-[#252522]/10 text-sm text-[#252522]/85">
+                <Check className="w-4 h-4 text-[#B66D4B] shrink-0" aria-hidden="true" />
                 <span>{item.label[lang]}</span>
-              </div>
+              </Reveal>
             ))}
-          </div>
+          </ul>
         </div>
       </section>
 
-      {/* 10 Rooms Grid */}
-      <section className="py-14 md:py-20">
-        <div className="max-w-7xl mx-auto px-5 sm:px-8 grid grid-cols-1 md:grid-cols-2 gap-10">
-          {ROOMS_DATA.map((room) => (
-            <article
-              key={room.id}
-              className="bg-white border border-[#E9DDCC] rounded-sm overflow-hidden flex flex-col"
-            >
-              <button
-                type="button"
-                onClick={() => onNavigate('room-detail', room.slug)}
-                className="aspect-[4/3] w-full overflow-hidden block text-start focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#B66D4B]"
-              >
-                <SmartImage
-                  mediaId={room.imageId}
-                  lang={lang}
-                  showEditorialNote
-                  className="w-full h-full"
-                  imgClassName="w-full h-full object-cover transition-transform duration-300 hover:scale-[1.02]"
-                />
-              </button>
-
-              <div className="p-6 sm:p-8 flex-1 flex flex-col justify-between space-y-6">
-                <div className="space-y-4">
-                  <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-[#252522]/65">
-                    <span className="font-semibold text-[#B66D4B] tabular-nums">
-                      {room.number} / 10
-                    </span>
-                    <span>{room.ratePlaceholder[lang]}</span>
-                  </div>
-
-                  <h2 className="font-editorial text-2xl sm:text-3xl font-semibold text-[#252522]">
-                    {room.name[lang]}
-                  </h2>
-
-                  <p className="text-sm leading-relaxed text-[#252522]/80">
-                    {room.shortDescription[lang]}
-                  </p>
-
-                  {/* Editable Specifications */}
-                  <dl className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-4 border-t border-[#E9DDCC] text-xs">
-                    <div>
-                      <dt className="text-[#252522]/60">{t.occupancyLabel}</dt>
-                      <dd className="font-medium text-[#252522] mt-0.5">
-                        {room.occupancyPlaceholder[lang]}
-                      </dd>
-                    </div>
-                    <div>
-                      <dt className="text-[#252522]/60">{t.bedLabel}</dt>
-                      <dd className="font-medium text-[#252522] mt-0.5">
-                        {room.bedConfigurationPlaceholder[lang]}
-                      </dd>
-                    </div>
-                    <div>
-                      <dt className="text-[#252522]/60">{t.sizeLabel}</dt>
-                      <dd className="font-medium text-[#252522] mt-0.5">
-                        {room.sizePlaceholder[lang]}
-                      </dd>
-                    </div>
-                    <div>
-                      <dt className="text-[#252522]/60">{t.viewLabel}</dt>
-                      <dd className="font-medium text-[#252522] mt-0.5">
-                        {room.viewAndBalconyStatus[lang]}
-                      </dd>
-                    </div>
-                  </dl>
-
-                  {/* Confirmed Amenities */}
-                  <div className="pt-3 flex flex-wrap gap-x-5 gap-y-2 text-xs text-[#424B37]">
-                    <span className="inline-flex items-center gap-1.5">
-                      <Bath className="w-3.5 h-3.5" />
-                      <span>{t.amenityBath}</span>
-                    </span>
-                    <span className="inline-flex items-center gap-1.5">
-                      <Snowflake className="w-3.5 h-3.5" />
-                      <span>{t.amenityAc}</span>
-                    </span>
-                    <span className="inline-flex items-center gap-1.5">
-                      <Flame className="w-3.5 h-3.5" />
-                      <span>{t.amenityHeating}</span>
-                    </span>
-                    <span className="inline-flex items-center gap-1.5">
-                      <Wifi className="w-3.5 h-3.5" />
-                      <span>{t.amenityWifi}</span>
-                    </span>
-                    <span className="inline-flex items-center gap-1.5">
-                      <Sparkles className="w-3.5 h-3.5" />
-                      <span>{t.amenityLinens}</span>
-                    </span>
-                  </div>
-                </div>
-
-                <div className="pt-4 border-t border-[#E9DDCC] flex flex-wrap items-center justify-between gap-4">
+      <section className="py-20 md:py-32">
+        <div className="max-w-7xl mx-auto px-5 sm:px-8 space-y-28 md:space-y-40">
+          {ROOMS_DATA.map((room, idx) => {
+            const flip = idx % 2 === 1;
+            return (
+              <article key={room.id} className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+                <div className={`lg:col-span-7 ${flip ? 'lg:order-2' : ''}`}>
                   <button
                     type="button"
                     onClick={() => onNavigate('room-detail', room.slug)}
-                    className="text-sm font-medium text-[#252522] hover:text-[#B66D4B] transition-colors"
+                    aria-label={room.name[lang]}
+                    className="img-zoom block w-full text-start rounded-sm"
                   >
-                    {t.discoverRoom}
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => onBookRoom(room.id)}
-                    className="px-5 py-2.5 bg-[#B66D4B] text-[#F8F5EF] text-sm font-medium rounded-sm hover:bg-[#9E5B3C] transition-colors"
-                  >
-                    {t.bookThisRoom}
+                    <ImageReveal className={idx % 3 === 1 ? 'aspect-[5/4]' : idx % 3 === 2 ? 'aspect-[4/5] sm:aspect-[4/3] lg:aspect-[4/5]' : 'aspect-[4/3]'} parallax={28}>
+                      <SmartImage mediaId={room.imageId} lang={lang} showEditorialNote className="w-full h-full" />
+                    </ImageReveal>
                   </button>
                 </div>
-              </div>
-            </article>
-          ))}
+
+                <div className={`lg:col-span-5 space-y-6 ${flip ? 'lg:order-1' : ''}`}>
+                  <Reveal>
+                    <div className="flex items-baseline justify-between gap-4">
+                      <span className="font-editorial text-7xl md:text-8xl leading-none text-[#B66D4B]/25 tabular-nums">{room.number}</span>
+                      <span className="eyebrow !text-[#252522]/55 !tracking-[0.2em]">{room.ratePlaceholder[lang]}</span>
+                    </div>
+                  </Reveal>
+                  <h2 className="display-md"><SplitReveal text={room.name[lang]} /></h2>
+                  <Reveal delay={0.08}><p className="text-base leading-relaxed text-[#252522]/78">{room.shortDescription[lang]}</p></Reveal>
+
+                  <Reveal delay={0.12}>
+                    <dl className="grid grid-cols-2 gap-x-6 gap-y-4 pt-5 border-t border-[#252522]/15 text-sm">
+                      {[
+                        [t.occupancyLabel, room.occupancyPlaceholder[lang]],
+                        [t.bedLabel, room.bedConfigurationPlaceholder[lang]],
+                        [t.sizeLabel, room.sizePlaceholder[lang]],
+                        [t.viewLabel, room.viewAndBalconyStatus[lang]],
+                      ].map(([dt, dd]) => (
+                        <div key={dt}>
+                          <dt className="eyebrow !text-[#252522]/50 !tracking-[0.18em]">{dt}</dt>
+                          <dd className="font-medium mt-1">{dd}</dd>
+                        </div>
+                      ))}
+                    </dl>
+                  </Reveal>
+
+                  <Reveal delay={0.16}>
+                    <ul className="flex flex-wrap gap-2" aria-label={t.allAmenitiesTitle}>
+                      {amenityIcons.map(({ Icon, label }) => (
+                        <li key={label} className="group inline-flex items-center gap-2 px-3 py-2 rounded-full border border-[#424B37]/25 text-xs text-[#424B37] transition-colors duration-300 hover:bg-[#424B37] hover:text-[#F8F5EF]">
+                          <Icon className="w-3.5 h-3.5 transition-transform duration-500 group-hover:scale-110 group-hover:-rotate-6" aria-hidden="true" />
+                          {label}
+                        </li>
+                      ))}
+                    </ul>
+                  </Reveal>
+
+                  <Reveal delay={0.2}>
+                    <div className="flex flex-wrap items-center gap-x-6 gap-y-4 pt-2">
+                      <button type="button" onClick={() => onNavigate('room-detail', room.slug)} className="link-underline inline-flex items-center gap-2 text-sm font-semibold tracking-wide">
+                        {t.discoverRoom}
+                        <ArrowRight className="w-4 h-4 rtl:rotate-180" aria-hidden="true" />
+                      </button>
+                      <button type="button" onClick={() => onBookRoom(room.id)} className="btn btn-primary !py-3 !px-6 !text-[11px]">
+                        {t.bookThisRoom}
+                        <ArrowRight className="btn-arrow w-4 h-4" aria-hidden="true" />
+                      </button>
+                    </div>
+                  </Reveal>
+                </div>
+              </article>
+            );
+          })}
         </div>
       </section>
     </div>
