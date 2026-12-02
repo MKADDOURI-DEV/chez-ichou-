@@ -36,6 +36,13 @@ export type GalleryCategory =
   | 'valley'
   | 'experiences';
 
+export type RoomFeatureId = 'ac' | 'wifi' | 'shower' | 'towels' | 'balcony' | 'breakfast';
+
+export interface RoomFeature {
+  id: RoomFeatureId;
+  label: LocalizedText;
+}
+
 export interface RoomData {
   id: string;
   slug: string;
@@ -59,6 +66,8 @@ export interface RoomData {
     wifi: true;
   };
   additionalAmenitiesPlaceholder: LocalizedText[];
+  /** Confirmed per-room features (from the property's official listing) */
+  features: RoomFeature[];
   imageId: string;
   galleryImageIds: string[];
 }

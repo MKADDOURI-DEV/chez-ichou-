@@ -388,7 +388,7 @@ export const TRANSLATIONS: Record<Language, TranslationDictionary> = {
       subtitle:
         'Dix chambres paisibles équipées de tout le confort essentiel pour se reposer après la découverte des Gorges du Dadès.',
       editableNotice:
-        'Structure prête pour la gestion hôtelière : les noms exacts, superficies, capacités et tarifs sont présentés sous forme de champs modifiables en attente de confirmation par la direction.',
+        'Trois types de chambres, parmi les dix chambres de la maison. Tarifs sur demande : contactez-nous directement.',
       confirmedLabel: 'Équipements confirmés',
       amenityBath: 'Salle de bain privée',
       amenityAc: 'Climatisation',
@@ -704,7 +704,7 @@ export const TRANSLATIONS: Record<Language, TranslationDictionary> = {
       subtitle:
         'Ten tranquil rooms designed for restful nights in Dades Gorge, each equipped with private bathroom, air conditioning, and heating.',
       editableNotice:
-        'Owner-editable catalog: exact room names, room sizes, occupancy limits, and seasonal rates use editable placeholders until confirmed by the property.',
+        'Three room types among the house\u2019s ten guest rooms. Rates on request: contact us directly.',
       confirmedLabel: 'Confirmed Amenities',
       amenityBath: 'Private En-suite Bathroom',
       amenityAc: 'Air Conditioning',
@@ -1013,7 +1013,7 @@ export const TRANSLATIONS: Record<Language, TranslationDictionary> = {
       title: 'الغرف والإقامة',
       subtitle: 'عشر غرف هادئة في مضيق دادس، مجهزة بحمام خاص وتكييف وتدفئة لراحة تامة في كل الفصول.',
       editableNotice:
-        'نموذج قابل للتعديل من المالك: الأسماء الدقيقة والمساحات والسعات والأسعار موضوعة كخانات قابلة للتحديث فور تأكيدها من الإدارة.',
+        'ثلاثة أنواع من الغرف ضمن غرف المنزل العشر. الأسعار عند الطلب: تواصلوا معنا مباشرة.',
       confirmedLabel: 'المرافق المؤكدة',
       amenityBath: 'حمام خاص',
       amenityAc: 'تكييف هواء',

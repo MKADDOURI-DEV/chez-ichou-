@@ -108,87 +108,139 @@ export const OFFICIAL_AMENITIES_AND_SERVICES = [
 ];
 
 /**
- * 10 Guest Rooms — Structured CMS template.
- * Names, prices, room sizes, occupancy, and view/balcony confirmations use
- * editable placeholders so the owner can populate exact confirmed specifications
- * without fabricated data.
+ * Room types, as listed on the property's official booking page.
+ * The house has 10 guest rooms in total; the per-type split is not published,
+ * so no counts are shown. Rates are on request (book directly with the property).
  */
-const ROOM_IMAGE_CYCLE = ['roomTadelakt', 'courtyardLounge', 'terracePool'];
-
-export const ROOMS_DATA: RoomData[] = Array.from({ length: 10 }, (_, idx) => {
-  const num = String(idx + 1).padStart(2, '0');
-  const primaryImage = ROOM_IMAGE_CYCLE[idx % ROOM_IMAGE_CYCLE.length];
-  return {
-    id: `room-${num}`,
-    slug: `room-${num}`,
-    number: num,
-    name: {
-      fr: `Chambre ${num} — [Nom à définir]`,
-      en: `Room ${num} — [Room Name Placeholder]`,
-      ar: `غرفة ${num} — [اسم الغرفة قابل للتعديل]`,
-    },
-    category: {
-      fr: 'Catégorie à confirmer par l’établissement',
-      en: 'Category to be confirmed by property',
-      ar: 'الفئة تُحدد من قِبل الإدارة',
-    },
+export const ROOMS_DATA: RoomData[] = [
+  {
+    id: 'balcony-room',
+    slug: 'balcony-room',
+    number: '01',
+    name: { fr: 'Chambre avec balcon', en: 'Balcony Room', ar: 'غرفة مع شرفة' },
+    category: { fr: 'Balcon privé', en: 'Private balcony', ar: 'شرفة خاصة' },
     shortDescription: {
-      fr: 'Chambre paisible décorée dans l’esprit authentique de la Vallée du Dadès, équipée d’une salle de bain privée, de la climatisation et du chauffage.',
-      en: 'Peaceful guest room crafted in the authentic atmosphere of Dades Valley, equipped with private bathroom, air conditioning, and heating.',
-      ar: 'غرفة هادئة مصممة بأجواء وادي دادس الأصيلة، مجهزة بحمام خاص وتكييف وتدفئة.',
+      fr: 'Balcon privé couvert. Salle de bain privée avec douche. Climatisation et chauffage. Petit-déjeuner inclus.',
+      en: 'Private covered balcony. Private bathroom with shower. Air-conditioning & heating. Breakfast included.',
+      ar: 'شرفة خاصة مغطاة. حمام خاص مع دش. تكييف وتدفئة. الإفطار مشمول.',
     },
     fullDescription: {
-      fr: `La Chambre ${num} offre un refuge calme au cœur d'Ait Oudinar. Cet espace est prêt à accueillir le descriptif officiel, les dimensions exactes et les photographies propres à cette chambre.`,
-      en: `Room ${num} offers a tranquil retreat in the heart of Ait Oudinar. This layout is prepared for the property's confirmed room description, exact measurements, and dedicated room photography.`,
-      ar: `توفر الغرفة ${num} ملاذاً هادئاً في قلب أيت أودينار. هذه الصفحة جاهزة لإضافة الوصف الرسمي والمساحة الدقيقة والصور الخاصة بهذه الغرفة.`,
+      fr: 'Chambre de 24 m² avec lit double et balcon privé couvert. Salle de bain privée avec douche, climatisation et chauffage, Wi-Fi et serviettes. Petit-déjeuner inclus.',
+      en: 'A 24 sq m room with a double bed and a private covered balcony. Private bathroom with shower, air-conditioning & heating, WiFi and towels. Breakfast included.',
+      ar: 'غرفة بمساحة 24 م² مع سرير مزدوج وشرفة خاصة مغطاة. حمام خاص مع دش وتكييف وتدفئة وواي فاي ومناشف. الإفطار مشمول.',
     },
-    occupancyPlaceholder: {
-      fr: '[Capacité max. à confirmer]',
-      en: '[Max occupancy to be confirmed]',
-      ar: '[السعة القصوى قيد التأكيد]',
-    },
-    bedConfigurationPlaceholder: {
-      fr: '[Configuration des lits à confirmer]',
-      en: '[Bed configuration to be confirmed]',
-      ar: '[ترتيب الأسرّة قيد التأكيد]',
-    },
-    sizePlaceholder: {
-      fr: '[Surface m² à renseigner]',
-      en: '[Room size to be specified]',
-      ar: '[المساحة بالمتر المربع قيد التحديد]',
-    },
+    occupancyPlaceholder: { fr: '2 personnes', en: '2 guests', ar: 'شخصان' },
+    bedConfigurationPlaceholder: { fr: '1 lit double', en: '1 Double bed', ar: 'سرير مزدوج واحد' },
+    sizePlaceholder: { fr: '24 m²', en: '24 sq m', ar: '24 م²' },
     ratePlaceholder: {
-      fr: 'Tarif sur demande (à définir)',
-      en: 'Rate upon request (editable)',
-      ar: 'السعر عند الطلب (قابل للتعديل)',
+      fr: 'Tarif sur demande',
+      en: 'Rate upon request',
+      ar: 'السعر عند الطلب',
     },
-    viewAndBalconyStatus: {
-      fr: '[Vue et balcon à confirmer pour cette chambre]',
-      en: '[View & balcony details to be confirmed]',
-      ar: '[تفاصيل الإطلالة والشرفة قيد التأكيد]',
-    },
+    viewAndBalconyStatus: { fr: 'Balcon privé couvert', en: 'Private covered balcony', ar: 'شرفة خاصة مغطاة' },
     confirmedAmenities: {
       privateBathroom: true,
       airConditioning: true,
       heating: true,
       wifi: true,
     },
-    additionalAmenitiesPlaceholder: [
-      {
-        fr: '[Équipement complémentaire à confirmer]',
-        en: '[Additional amenity placeholder]',
-        ar: '[مرفق إضافي قيد التأكيد]',
-      },
-      {
-        fr: '[Options literie / terrasse à préciser]',
-        en: '[Bedding / terrace note placeholder]',
-        ar: '[ملاحظات إضافية قيد التحديد]',
-      },
+    additionalAmenitiesPlaceholder: [],
+    features: [
+      { id: 'balcony', label: { fr: 'Balcon privé couvert', en: 'Private covered balcony', ar: 'شرفة خاصة مغطاة' } },
+      { id: 'ac', label: { fr: 'Climatisation & chauffage', en: 'Air-conditioning & heating', ar: 'تكييف وتدفئة' } },
+      { id: 'wifi', label: { fr: 'Wi-Fi', en: 'WiFi', ar: 'واي فاي' } },
+      { id: 'shower', label: { fr: 'Douche privée', en: 'Private shower', ar: 'دش خاص' } },
+      { id: 'towels', label: { fr: 'Serviettes', en: 'Towels', ar: 'مناشف' } },
+      { id: 'breakfast', label: { fr: 'Petit-déjeuner inclus', en: 'Breakfast included', ar: 'الإفطار مشمول' } },
     ],
-    imageId: primaryImage,
+    imageId: 'roomTadelakt',
     galleryImageIds: ['roomTadelakt', 'courtyardLounge', 'heroValley'],
-  };
-});
+  },
+  {
+    id: 'double-room',
+    slug: 'double-room',
+    number: '02',
+    name: { fr: 'Chambre double', en: 'Double Room', ar: 'غرفة مزدوجة' },
+    category: { fr: 'Lit double', en: 'Double bed', ar: 'سرير مزدوج' },
+    shortDescription: {
+      fr: 'Salle de bain privée avec douche. Climatisation et chauffage. Petit-déjeuner inclus.',
+      en: 'Private bathroom with shower. Air-conditioning & heating. Breakfast included.',
+      ar: 'حمام خاص مع دش. تكييف وتدفئة. الإفطار مشمول.',
+    },
+    fullDescription: {
+      fr: 'Chambre de 24 m² avec lit double. Salle de bain privée avec douche, climatisation et chauffage, Wi-Fi et serviettes. Petit-déjeuner inclus.',
+      en: 'A 24 sq m room with a double bed. Private bathroom with shower, air-conditioning & heating, WiFi and towels. Breakfast included.',
+      ar: 'غرفة بمساحة 24 م² مع سرير مزدوج. حمام خاص مع دش وتكييف وتدفئة وواي فاي ومناشف. الإفطار مشمول.',
+    },
+    occupancyPlaceholder: { fr: '2 personnes', en: '2 guests', ar: 'شخصان' },
+    bedConfigurationPlaceholder: { fr: '1 lit double', en: '1 Double bed', ar: 'سرير مزدوج واحد' },
+    sizePlaceholder: { fr: '24 m²', en: '24 sq m', ar: '24 م²' },
+    ratePlaceholder: {
+      fr: 'Tarif sur demande',
+      en: 'Rate upon request',
+      ar: 'السعر عند الطلب',
+    },
+    viewAndBalconyStatus: { fr: 'Sans balcon privé', en: 'No private balcony', ar: 'بدون شرفة خاصة' },
+    confirmedAmenities: {
+      privateBathroom: true,
+      airConditioning: true,
+      heating: true,
+      wifi: true,
+    },
+    additionalAmenitiesPlaceholder: [],
+    features: [
+      { id: 'ac', label: { fr: 'Climatisation & chauffage', en: 'Air-conditioning & heating', ar: 'تكييف وتدفئة' } },
+      { id: 'wifi', label: { fr: 'Wi-Fi', en: 'WiFi', ar: 'واي فاي' } },
+      { id: 'shower', label: { fr: 'Douche privée', en: 'Private shower', ar: 'دش خاص' } },
+      { id: 'towels', label: { fr: 'Serviettes', en: 'Towels', ar: 'مناشف' } },
+      { id: 'breakfast', label: { fr: 'Petit-déjeuner inclus', en: 'Breakfast included', ar: 'الإفطار مشمول' } },
+    ],
+    imageId: 'courtyardLounge',
+    galleryImageIds: ['roomTadelakt', 'courtyardLounge', 'heroValley'],
+  },
+  {
+    id: 'twin-room',
+    slug: 'twin-room',
+    number: '03',
+    name: { fr: 'Chambre twin', en: 'Twin Room', ar: 'غرفة بسريرين منفصلين' },
+    category: { fr: 'Lits jumeaux', en: 'Twin beds', ar: 'سريران منفصلان' },
+    shortDescription: {
+      fr: 'Salle de bain privée avec douche. Climatisation et chauffage. Petit-déjeuner inclus.',
+      en: 'Private bathroom with shower. Air-conditioning & heating. Breakfast included.',
+      ar: 'حمام خاص مع دش. تكييف وتدفئة. الإفطار مشمول.',
+    },
+    fullDescription: {
+      fr: 'Chambre de 22 m² avec deux lits simples. Salle de bain privée avec douche, climatisation et chauffage, Wi-Fi et serviettes. Petit-déjeuner inclus.',
+      en: 'A 22 sq m room with two single beds. Private bathroom with shower, air-conditioning & heating, WiFi and towels. Breakfast included.',
+      ar: 'غرفة بمساحة 22 م² مع سريرين منفردين. حمام خاص مع دش وتكييف وتدفئة وواي فاي ومناشف. الإفطار مشمول.',
+    },
+    occupancyPlaceholder: { fr: '2 personnes', en: '2 guests', ar: 'شخصان' },
+    bedConfigurationPlaceholder: { fr: '2 lits simples', en: '2 Single beds', ar: 'سريران منفردان' },
+    sizePlaceholder: { fr: '22 m²', en: '22 sq m', ar: '22 م²' },
+    ratePlaceholder: {
+      fr: 'Tarif sur demande',
+      en: 'Rate upon request',
+      ar: 'السعر عند الطلب',
+    },
+    viewAndBalconyStatus: { fr: 'Sans balcon privé', en: 'No private balcony', ar: 'بدون شرفة خاصة' },
+    confirmedAmenities: {
+      privateBathroom: true,
+      airConditioning: true,
+      heating: true,
+      wifi: true,
+    },
+    additionalAmenitiesPlaceholder: [],
+    features: [
+      { id: 'ac', label: { fr: 'Climatisation & chauffage', en: 'Air-conditioning & heating', ar: 'تكييف وتدفئة' } },
+      { id: 'wifi', label: { fr: 'Wi-Fi', en: 'WiFi', ar: 'واي فاي' } },
+      { id: 'shower', label: { fr: 'Douche privée', en: 'Private shower', ar: 'دش خاص' } },
+      { id: 'towels', label: { fr: 'Serviettes', en: 'Towels', ar: 'مناشف' } },
+      { id: 'breakfast', label: { fr: 'Petit-déjeuner inclus', en: 'Breakfast included', ar: 'الإفطار مشمول' } },
+    ],
+    imageId: 'terracePool',
+    galleryImageIds: ['roomTadelakt', 'courtyardLounge', 'heroValley'],
+  },
+];
 
 /**
  * Restaurant Menu Template — Editable dishes and prices.

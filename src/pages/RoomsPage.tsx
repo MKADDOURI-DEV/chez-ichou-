@@ -1,5 +1,6 @@
 import React from 'react';
-import { ArrowRight, Bath, Check, Flame, Snowflake, Sparkles, Wifi } from 'lucide-react';
+import { ArrowRight, Check } from 'lucide-react';
+import { FEATURE_ICONS } from '../components/roomFeatureIcons';
 import { PageHero } from '../components/PageHero';
 import { ImageReveal, Reveal, SplitReveal } from '../components/motion/primitives';
 import { SmartImage } from '../components/SmartImage';
@@ -15,14 +16,6 @@ interface RoomsPageProps {
 
 export const RoomsPage: React.FC<RoomsPageProps> = ({ lang, onNavigate, onBookRoom }) => {
   const t = TRANSLATIONS[lang].rooms;
-
-  const amenityIcons = [
-    { Icon: Bath, label: t.amenityBath },
-    { Icon: Snowflake, label: t.amenityAc },
-    { Icon: Flame, label: t.amenityHeating },
-    { Icon: Wifi, label: t.amenityWifi },
-    { Icon: Sparkles, label: t.amenityLinens },
-  ];
 
   return (
     <div className="bg-[#F8F5EF]">
@@ -102,12 +95,12 @@ export const RoomsPage: React.FC<RoomsPageProps> = ({ lang, onNavigate, onBookRo
 
                   <Reveal delay={0.16}>
                     <ul className="flex flex-wrap gap-2" aria-label={t.allAmenitiesTitle}>
-                      {amenityIcons.map(({ Icon, label }) => (
+                      {room.features.map((f) => { const Icon = FEATURE_ICONS[f.id]; const label = f.label[lang]; return (
                         <li key={label} className="group inline-flex items-center gap-2 px-3 py-2 rounded-full border border-[#424B37]/25 text-xs text-[#424B37] transition-colors duration-300 hover:bg-[#424B37] hover:text-[#F8F5EF]">
                           <Icon className="w-3.5 h-3.5 transition-transform duration-500 group-hover:scale-110 group-hover:-rotate-6" aria-hidden="true" />
                           {label}
                         </li>
-                      ))}
+                      ); })}
                     </ul>
                   </Reveal>
 

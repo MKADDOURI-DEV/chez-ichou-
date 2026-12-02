@@ -62,7 +62,7 @@ const ROUTE_SLUGS: Record<Language, Record<Exclude<PageRoute, 'room-detail'>, st
 function parsePathname(pathname: string): ParsedLocation {
   const clean = pathname.replace(/^\/+|\/+$/g, '');
   if (!clean) {
-    return { lang: 'fr', route: 'home', roomSlug: 'room-01' };
+    return { lang: 'fr', route: 'home', roomSlug: 'balcony-room' };
   }
 
   const segments = clean.split('/');
@@ -77,31 +77,31 @@ function parsePathname(pathname: string): ParsedLocation {
   const first = rest[0] ?? '';
   const second = rest[1] ?? '';
 
-  if (!first) return { lang, route: 'home', roomSlug: 'room-01' };
+  if (!first) return { lang, route: 'home', roomSlug: 'balcony-room' };
   if (first === 'a-propos' || first === 'about') {
-    return { lang, route: 'about', roomSlug: 'room-01' };
+    return { lang, route: 'about', roomSlug: 'balcony-room' };
   }
   if (first === 'chambres' || first === 'rooms') {
     if (second) return { lang, route: 'room-detail', roomSlug: second };
-    return { lang, route: 'rooms', roomSlug: 'room-01' };
+    return { lang, route: 'rooms', roomSlug: 'balcony-room' };
   }
-  if (first === 'restaurant') return { lang, route: 'restaurant', roomSlug: 'room-01' };
-  if (first === 'experiences') return { lang, route: 'experiences', roomSlug: 'room-01' };
+  if (first === 'restaurant') return { lang, route: 'restaurant', roomSlug: 'balcony-room' };
+  if (first === 'experiences') return { lang, route: 'experiences', roomSlug: 'balcony-room' };
   if (first === 'galerie' || first === 'gallery') {
-    return { lang, route: 'gallery', roomSlug: 'room-01' };
+    return { lang, route: 'gallery', roomSlug: 'balcony-room' };
   }
   if (first === 'avis' || first === 'reviews') {
-    return { lang, route: 'reviews', roomSlug: 'room-01' };
+    return { lang, route: 'reviews', roomSlug: 'balcony-room' };
   }
-  if (first === 'contact') return { lang, route: 'contact', roomSlug: 'room-01' };
+  if (first === 'contact') return { lang, route: 'contact', roomSlug: 'balcony-room' };
 
-  return { lang, route: 'home', roomSlug: 'room-01' };
+  return { lang, route: 'home', roomSlug: 'balcony-room' };
 }
 
 function buildPath(lang: Language, route: PageRoute, roomSlug?: string): string {
   if (route === 'room-detail') {
     const roomsPrefix = ROUTE_SLUGS[lang].rooms;
-    return `/${lang}/${roomsPrefix}/${roomSlug || 'room-01'}`;
+    return `/${lang}/${roomsPrefix}/${roomSlug || 'balcony-room'}`;
   }
   const slug = ROUTE_SLUGS[lang][route];
   if (!slug) {

@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
-import { ArrowLeft, ArrowRight, Bath, ChevronLeft, ChevronRight, Flame, Snowflake, Sparkles, Wifi } from 'lucide-react';
+import { ArrowLeft, ArrowRight, ChevronLeft, ChevronRight } from 'lucide-react';
+import { FEATURE_ICONS } from '../components/roomFeatureIcons';
 import { EASE, Reveal, SplitReveal } from '../components/motion/primitives';
 import { SmartImage } from '../components/SmartImage';
 import { ROOMS_DATA } from '../data/hotelData';
@@ -24,14 +25,6 @@ export const RoomDetailPage: React.FC<RoomDetailPageProps> = ({ lang, roomSlug, 
   const [active, setActive] = useState(0);
   useEffect(() => setActive(0), [room.id]);
   const go = (d: number) => setActive((i) => (i + d + images.length) % images.length);
-
-  const amenities = [
-    { Icon: Bath, label: t.amenityBath },
-    { Icon: Snowflake, label: t.amenityAc },
-    { Icon: Flame, label: t.amenityHeating },
-    { Icon: Wifi, label: t.amenityWifi },
-    { Icon: Sparkles, label: t.amenityLinens },
-  ];
 
   return (
     <div className="pt-20 md:pt-24 bg-[#F8F5EF]">
@@ -94,7 +87,7 @@ export const RoomDetailPage: React.FC<RoomDetailPageProps> = ({ lang, roomSlug, 
           {/* Sticky info panel */}
           <div className="lg:col-span-5 lg:sticky lg:top-28 space-y-7">
             <div className="space-y-3">
-              <Reveal><p className="eyebrow tabular-nums">{room.number} / 10 · {room.category[lang]}</p></Reveal>
+              <Reveal><p className="eyebrow tabular-nums">{room.number} / {String(ROOMS_DATA.length).padStart(2, '0')} · {room.category[lang]}</p></Reveal>
               <h1 className="display-md text-balance"><SplitReveal text={room.name[lang]} immediate /></h1>
               <Reveal delay={0.1}><p className="text-sm font-medium text-[#424B37]">{room.ratePlaceholder[lang]}</p></Reveal>
             </div>
@@ -118,14 +111,14 @@ export const RoomDetailPage: React.FC<RoomDetailPageProps> = ({ lang, roomSlug, 
                   ))}
                 </dl>
                 <ul className="grid grid-cols-2 gap-3 text-xs text-[#424B37]">
-                  {amenities.map(({ Icon, label }, i) => (
-                    <li key={label} className={`group flex items-center gap-2.5 ${i === amenities.length - 1 ? 'col-span-2' : ''}`}>
+                  {room.features.map((f) => { const Icon = FEATURE_ICONS[f.id]; const label = f.label[lang]; return (
+                    <li key={f.id} className="group flex items-center gap-2.5">
                       <span className="grid place-items-center w-9 h-9 rounded-full border border-[#424B37]/25 transition-colors duration-300 group-hover:bg-[#424B37] group-hover:text-[#F8F5EF]">
                         <Icon className="w-4 h-4" aria-hidden="true" />
                       </span>
                       {label}
                     </li>
-                  ))}
+                  ); })}
                 </ul>
               </div>
             </Reveal>
