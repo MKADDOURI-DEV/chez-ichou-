@@ -195,8 +195,8 @@ export const ROOMS_DATA: RoomData[] = [
       { id: 'towels', label: { fr: 'Serviettes', en: 'Towels', ar: 'مناشف' } },
       { id: 'breakfast', label: { fr: 'Petit-déjeuner inclus', en: 'Breakfast included', ar: 'الإفطار مشمول' } },
     ],
-    imageId: 'roomTadelakt',
-    galleryImageIds: ['roomTadelakt', 'roomBathroom'],
+    imageId: 'roomDouble',
+    galleryImageIds: ['roomDouble', 'roomBathroom'],
   },
   {
     id: 'twin-room',
@@ -237,8 +237,8 @@ export const ROOMS_DATA: RoomData[] = [
       { id: 'towels', label: { fr: 'Serviettes', en: 'Towels', ar: 'مناشف' } },
       { id: 'breakfast', label: { fr: 'Petit-déjeuner inclus', en: 'Breakfast included', ar: 'الإفطار مشمول' } },
     ],
-    imageId: 'roomTadelakt',
-    galleryImageIds: ['roomTadelakt', 'roomBathroom'],
+    imageId: 'roomTwin',
+    galleryImageIds: ['roomTwin', 'roomBathroom'],
   },
 ];
 
@@ -635,16 +635,21 @@ export const GALLERY_ITEMS: Array<{
 }> = [
   { id: 'gal-1', mediaId: 'heroValley', category: 'exterior' },
   { id: 'gal-2', mediaId: 'roomTadelakt', category: 'rooms' },
-  { id: 'gal-3', mediaId: 'terracePool', category: 'terrace' },
-  { id: 'gal-4', mediaId: 'moroccanTable', category: 'restaurant' },
-  { id: 'gal-5', mediaId: 'courtyardLounge', category: 'restaurant' },
-  { id: 'gal-6', mediaId: 'dadesGorges', category: 'valley' },
-  { id: 'gal-7', mediaId: 'diningRug', category: 'restaurant' },
-  { id: 'gal-8', mediaId: 'diningPlate', category: 'restaurant' },
-  { id: 'gal-9', mediaId: 'diningFireplace', category: 'restaurant' },
-  { id: 'gal-10', mediaId: 'hammam', category: 'experiences' },
-  { id: 'gal-11', mediaId: 'diningSetting', category: 'restaurant' },
-  { id: 'gal-12', mediaId: 'roomBathroom', category: 'rooms' },
+  { id: 'gal-3', mediaId: 'roomDouble', category: 'rooms' },
+  { id: 'gal-4', mediaId: 'roomTwin', category: 'rooms' },
+  { id: 'gal-5', mediaId: 'terracePool', category: 'rooms' },
+  { id: 'gal-6', mediaId: 'roomBathroom', category: 'rooms' },
+  { id: 'gal-7', mediaId: 'moroccanTable', category: 'restaurant' },
+  { id: 'gal-8', mediaId: 'courtyardLounge', category: 'restaurant' },
+  { id: 'gal-9', mediaId: 'diningRug', category: 'restaurant' },
+  { id: 'gal-10', mediaId: 'diningPlate', category: 'restaurant' },
+  { id: 'gal-11', mediaId: 'diningFireplace', category: 'restaurant' },
+  { id: 'gal-12', mediaId: 'diningSetting', category: 'restaurant' },
+  { id: 'gal-13', mediaId: 'dadesGorges', category: 'exterior' },
+  { id: 'gal-14', mediaId: 'valleyAtlas', category: 'exterior' },
+  { id: 'gal-15', mediaId: 'valleyPass', category: 'exterior' },
+  { id: 'gal-16', mediaId: 'valleyPeaks', category: 'exterior' },
+  { id: 'gal-17', mediaId: 'hammam', category: 'experiences' },
 ];
 
 export const OFFICIAL_REVIEW_PLATFORMS: ReviewPlatformLink[] = [

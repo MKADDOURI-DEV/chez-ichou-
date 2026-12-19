@@ -13,7 +13,7 @@ interface GalleryPageProps {
   lang: Language;
 }
 
-const CATEGORIES: GalleryCategory[] = ['all', 'rooms', 'exterior', 'restaurant', 'pool', 'terrace', 'valley', 'experiences'];
+const CATEGORIES: GalleryCategory[] = ['all', 'rooms', 'exterior', 'restaurant', 'experiences'];
 const RATIOS = ['aspect-[4/5]', 'aspect-[4/3]', 'aspect-square', 'aspect-[3/4]'];
 
 export const GalleryPage: React.FC<GalleryPageProps> = ({ lang }) => {

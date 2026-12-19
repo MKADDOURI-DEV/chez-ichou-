@@ -1,10 +1,8 @@
 import React, { useState } from 'react';
 import {
   ArrowRight,
-  ArrowUpRight,
   CheckCircle2,
   Compass,
-  Globe,
   Mail,
   MapPin,
   MessageCircle,
@@ -106,22 +104,6 @@ export const ContactPage: React.FC<ContactPageProps> = ({ lang }) => {
                     className="text-sm font-medium text-[#252522] hover:text-[#B66D4B] mt-0.5 inline-block"
                   >
                     {PROPERTY_INFO.email}
-                  </a>
-                </div>
-              </div>
-
-              <div className="flex items-start gap-3.5">
-                <Globe className="w-5 h-5 text-[#B66D4B] mt-0.5 shrink-0" />
-                <div>
-                  <p className="text-xs font-medium text-[#252522]/60">{t.officialSiteLabel}</p>
-                  <a
-                    href={PROPERTY_INFO.officialWebsite}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1 text-sm font-medium text-[#252522] hover:text-[#B66D4B] mt-0.5"
-                  >
-                    <span>www.chezichou.com</span>
-                    <ArrowUpRight className="w-3.5 h-3.5" />
                   </a>
                 </div>
               </div>
