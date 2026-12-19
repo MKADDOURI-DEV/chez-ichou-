@@ -154,7 +154,7 @@ export const ROOMS_DATA: RoomData[] = [
       { id: 'breakfast', label: { fr: 'Petit-déjeuner inclus', en: 'Breakfast included', ar: 'الإفطار مشمول' } },
     ],
     imageId: 'roomTadelakt',
-    galleryImageIds: ['roomTadelakt', 'courtyardLounge', 'heroValley'],
+    galleryImageIds: ['roomTadelakt', 'terracePool', 'roomBathroom'],
   },
   {
     id: 'double-room',
@@ -195,8 +195,8 @@ export const ROOMS_DATA: RoomData[] = [
       { id: 'towels', label: { fr: 'Serviettes', en: 'Towels', ar: 'مناشف' } },
       { id: 'breakfast', label: { fr: 'Petit-déjeuner inclus', en: 'Breakfast included', ar: 'الإفطار مشمول' } },
     ],
-    imageId: 'courtyardLounge',
-    galleryImageIds: ['roomTadelakt', 'courtyardLounge', 'heroValley'],
+    imageId: 'roomTadelakt',
+    galleryImageIds: ['roomTadelakt', 'roomBathroom'],
   },
   {
     id: 'twin-room',
@@ -237,8 +237,8 @@ export const ROOMS_DATA: RoomData[] = [
       { id: 'towels', label: { fr: 'Serviettes', en: 'Towels', ar: 'مناشف' } },
       { id: 'breakfast', label: { fr: 'Petit-déjeuner inclus', en: 'Breakfast included', ar: 'الإفطار مشمول' } },
     ],
-    imageId: 'terracePool',
-    galleryImageIds: ['roomTadelakt', 'courtyardLounge', 'heroValley'],
+    imageId: 'roomTadelakt',
+    galleryImageIds: ['roomTadelakt', 'roomBathroom'],
   },
 ];
 
@@ -635,12 +635,16 @@ export const GALLERY_ITEMS: Array<{
 }> = [
   { id: 'gal-1', mediaId: 'heroValley', category: 'exterior' },
   { id: 'gal-2', mediaId: 'roomTadelakt', category: 'rooms' },
-  { id: 'gal-3', mediaId: 'terracePool', category: 'pool' },
-  { id: 'gal-4', mediaId: 'courtyardLounge', category: 'terrace' },
-  { id: 'gal-5', mediaId: 'moroccanTable', category: 'restaurant' },
+  { id: 'gal-3', mediaId: 'terracePool', category: 'terrace' },
+  { id: 'gal-4', mediaId: 'moroccanTable', category: 'restaurant' },
+  { id: 'gal-5', mediaId: 'courtyardLounge', category: 'restaurant' },
   { id: 'gal-6', mediaId: 'dadesGorges', category: 'valley' },
-  { id: 'gal-7', mediaId: 'dadesGorges', category: 'experiences' },
-  { id: 'gal-8', mediaId: 'terracePool', category: 'terrace' },
+  { id: 'gal-7', mediaId: 'diningRug', category: 'restaurant' },
+  { id: 'gal-8', mediaId: 'diningPlate', category: 'restaurant' },
+  { id: 'gal-9', mediaId: 'diningFireplace', category: 'restaurant' },
+  { id: 'gal-10', mediaId: 'hammam', category: 'experiences' },
+  { id: 'gal-11', mediaId: 'diningSetting', category: 'restaurant' },
+  { id: 'gal-12', mediaId: 'roomBathroom', category: 'rooms' },
 ];
 
 export const OFFICIAL_REVIEW_PLATFORMS: ReviewPlatformLink[] = [
