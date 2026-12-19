@@ -21,7 +21,7 @@ export const RoomDetailPage: React.FC<RoomDetailPageProps> = ({ lang, roomSlug, 
   const otherRooms = ROOMS_DATA.filter((r) => r.id !== room.id).slice(0, 3);
   const reduce = useReducedMotion();
 
-  const images = [room.imageId, ...room.galleryImageIds];
+  const images = Array.from(new Set([room.imageId, ...room.galleryImageIds]));
   const [active, setActive] = useState(0);
   useEffect(() => setActive(0), [room.id]);
   const go = (d: number) => setActive((i) => (i + d + images.length) % images.length);
