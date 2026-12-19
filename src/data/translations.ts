@@ -311,7 +311,7 @@ export const TRANSLATIONS: Record<Language, TranslationDictionary> = {
       sendViaWhatsapp: 'Finaliser sur WhatsApp (+212 6 73 42 94 63)',
       newRequest: 'Modifier la demande',
       validationDateError: 'Veuillez sélectionner une date de départ postérieure à la date d’arrivée.',
-      validationContactError: 'Veuillez renseigner votre nom complet et un moyen de contact valide.',
+      validationContactError: 'Veuillez renseigner votre nom complet et votre numéro de téléphone / WhatsApp.',
     },
     home: {
       introKicker: 'Bienvenue à Ait Oudinar',
@@ -627,7 +627,7 @@ export const TRANSLATIONS: Record<Language, TranslationDictionary> = {
       sendViaWhatsapp: 'Complete on WhatsApp (+212 6 73 42 94 63)',
       newRequest: 'Edit Request',
       validationDateError: 'Please choose a departure date after your arrival date.',
-      validationContactError: 'Please provide your full name and valid contact details.',
+      validationContactError: 'Please provide your full name and your phone / WhatsApp number.',
     },
     home: {
       introKicker: 'Welcome to Ait Oudinar',
@@ -939,7 +939,7 @@ export const TRANSLATIONS: Record<Language, TranslationDictionary> = {
       sendViaWhatsapp: 'إتمام الطلب عبر واتساب (+212 6 73 42 94 63)',
       newRequest: 'تعديل الطلب',
       validationDateError: 'يرجى اختيار تاريخ مغادرة بعد تاريخ الوصول.',
-      validationContactError: 'يرجى إدخال الاسم الكامل وبيانات تواصل صحيحة.',
+      validationContactError: 'يرجى إدخال الاسم الكامل ورقم الهاتف / واتساب.',
     },
     home: {
       introKicker: 'مرحباً بكم في أيت أودينار',

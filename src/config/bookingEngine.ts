@@ -42,13 +42,17 @@ export function buildWhatsAppBookingUrl(
   roomLabel: string,
   lang: Language,
   guestName?: string,
-  notes?: string
+  notes?: string,
+  guestEmail?: string,
+  guestPhone?: string
 ): string {
   const lines: Record<Language, string> = {
     fr: [
       'Bonjour Chez Ichou,',
       'Je souhaite vérifier la disponibilité et réserver un séjour :',
       guestName ? `• Nom : ${guestName}` : '',
+      guestPhone ? `• Téléphone : ${guestPhone}` : '',
+      guestEmail ? `• E-mail : ${guestEmail}` : '',
       `• Arrivée : ${draft.checkIn || 'À préciser'}`,
       `• Départ : ${draft.checkOut || 'À préciser'}`,
       `• Voyageurs : ${draft.guests}`,
@@ -61,6 +65,8 @@ export function buildWhatsAppBookingUrl(
       'Hello Chez Ichou,',
       'I would like to inquire about availability and book a stay:',
       guestName ? `• Name: ${guestName}` : '',
+      guestPhone ? `• Phone: ${guestPhone}` : '',
+      guestEmail ? `• Email: ${guestEmail}` : '',
       `• Check-in: ${draft.checkIn || 'To be confirmed'}`,
       `• Check-out: ${draft.checkOut || 'To be confirmed'}`,
       `• Guests: ${draft.guests}`,
@@ -73,6 +79,8 @@ export function buildWhatsAppBookingUrl(
       'مرحباً دار شي إيشو،',
       'أود الاستفسار عن التوفر وحجز إقامة:',
       guestName ? `• الاسم: ${guestName}` : '',
+      guestPhone ? `• الهاتف: ${guestPhone}` : '',
+      guestEmail ? `• البريد الإلكتروني: ${guestEmail}` : '',
       `• تاريخ الوصول: ${draft.checkIn || 'يُحدد لاحقاً'}`,
       `• تاريخ المغادرة: ${draft.checkOut || 'يُحدد لاحقاً'}`,
       `• عدد الضيوف: ${draft.guests}`,

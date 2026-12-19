@@ -1,11 +1,10 @@
 import React, { useEffect, useState } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
 import { toast } from './motion/Toast';
-import { CheckCircle2, Mail, MessageCircle, X } from 'lucide-react';
+import { MessageCircle, X } from 'lucide-react';
 import {
   BOOKING_ENGINE_CONFIG,
   buildExternalBookingUrl,
-  buildMailtoBookingUrl,
   buildWhatsAppBookingUrl,
 } from '../config/bookingEngine';
 import { ROOMS_DATA } from '../data/hotelData';
@@ -35,7 +34,6 @@ export const BookingModal: React.FC<BookingModalProps> = ({
   const [guestPhone, setGuestPhone] = useState('');
   const [notes, setNotes] = useState('');
   const [error, setError] = useState<string | null>(null);
-  const [submitted, setSubmitted] = useState(false);
 
   useEffect(() => {
     if (!isOpen) return;
@@ -55,17 +53,15 @@ export const BookingModal: React.FC<BookingModalProps> = ({
   const roomLabel = selectedRoom ? selectedRoom.name[lang] : barT.anyRoom;
 
   const externalPmsUrl = buildExternalBookingUrl(draft, lang);
-  const whatsappUrl = buildWhatsAppBookingUrl(draft, roomLabel, lang, guestName, notes);
-  const mailtoUrl = buildMailtoBookingUrl(
+  const whatsappUrl = buildWhatsAppBookingUrl(
     draft,
     roomLabel,
     lang,
-    guestName,
-    guestEmail,
-    guestPhone,
-    notes
+    guestName.trim(),
+    notes.trim(),
+    guestEmail.trim(),
+    guestPhone.trim()
   );
-
   const handleConfirm = (e: React.FormEvent) => {
     e.preventDefault();
     setError(null);
@@ -75,7 +71,7 @@ export const BookingModal: React.FC<BookingModalProps> = ({
       toast(t.validationDateError, 'error');
       return;
     }
-    if (!guestName.trim() || (!guestEmail.trim() && !guestPhone.trim())) {
+    if (!guestName.trim() || guestPhone.replace(/\D/g, '').length < 8) {
       setError(t.validationContactError);
       toast(t.validationContactError, 'error');
       return;
@@ -86,8 +82,9 @@ export const BookingModal: React.FC<BookingModalProps> = ({
       return;
     }
 
-    setSubmitted(true);
+    window.open(whatsappUrl, '_blank', 'noopener,noreferrer');
     toast(t.successTitle, 'success');
+    onClose();
   };
 
   return (
@@ -136,8 +133,7 @@ export const BookingModal: React.FC<BookingModalProps> = ({
             <p className="mt-1">{t.pmsBannerDesc}</p>
           </div>
 
-          {!submitted ? (
-            <form onSubmit={handleConfirm} className="space-y-5">
+          <form onSubmit={handleConfirm} className="space-y-5">
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
                   <label htmlFor="modal-checkin" className="block text-xs font-medium text-[#252522]/75 mb-1.5">
@@ -221,7 +217,7 @@ export const BookingModal: React.FC<BookingModalProps> = ({
                 </div>
                 <div>
                   <label htmlFor="modal-email" className="block text-xs font-medium text-[#252522]/75 mb-1.5">
-                    {t.guestEmail} *
+                    {t.guestEmail}
                   </label>
                   <input
                     id="modal-email"
@@ -233,11 +229,13 @@ export const BookingModal: React.FC<BookingModalProps> = ({
                 </div>
                 <div>
                   <label htmlFor="modal-phone" className="block text-xs font-medium text-[#252522]/75 mb-1.5">
-                    {t.guestPhone}
+                    {t.guestPhone} *
                   </label>
                   <input
                     id="modal-phone"
                     type="tel"
+                    required
+                    inputMode="tel"
                     dir="ltr"
                     value={guestPhone}
                     onChange={(e) => setGuestPhone(e.target.value)}
@@ -265,64 +263,16 @@ export const BookingModal: React.FC<BookingModalProps> = ({
                 </p>
               )}
 
-              <div className="flex flex-col sm:flex-row gap-3 pt-2">
+              <div className="pt-2">
                 <button
                   type="submit"
-                  className="btn btn-primary flex-1 justify-center"
-                >
-                  {t.confirmRequest}
-                </button>
-                <a
-                  href={whatsappUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center justify-center gap-2 py-3 px-5 bg-[#424B37] text-[#F8F5EF] text-sm font-medium rounded-sm hover:bg-[#333B2A] transition-colors"
+                  className="inline-flex w-full items-center justify-center gap-2 py-3.5 px-5 bg-[#424B37] text-[#F8F5EF] text-sm font-medium rounded-sm hover:bg-[#333B2A] transition-colors"
                 >
                   <MessageCircle className="w-4 h-4" />
                   <span>{t.whatsappDirect}</span>
-                </a>
+                </button>
               </div>
             </form>
-          ) : (
-            <div className="py-4 space-y-5">
-              <div className="flex items-start gap-3 p-5 bg-[#424B37]/10 border border-[#424B37]/25 rounded-sm">
-                <CheckCircle2 className="w-6 h-6 text-[#424B37] shrink-0 mt-0.5" />
-                <div>
-                  <h3 className="font-editorial text-2xl font-semibold text-[#252522]">
-                    {t.successTitle}
-                  </h3>
-                  <p className="text-sm text-[#252522]/80 mt-1">{t.successBody}</p>
-                </div>
-              </div>
-
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                <a
-                  href={whatsappUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center justify-center gap-2 py-3.5 px-5 bg-[#424B37] text-[#F8F5EF] text-sm font-medium rounded-sm hover:bg-[#333B2A] transition-colors"
-                >
-                  <MessageCircle className="w-4 h-4" />
-                  <span>{t.sendViaWhatsapp}</span>
-                </a>
-                <a
-                  href={mailtoUrl}
-                  className="inline-flex items-center justify-center gap-2 py-3.5 px-5 bg-[#252522] text-[#F8F5EF] text-sm font-medium rounded-sm hover:bg-[#383834] transition-colors"
-                >
-                  <Mail className="w-4 h-4" />
-                  <span>{t.emailDirect}</span>
-                </a>
-              </div>
-
-              <button
-                type="button"
-                onClick={() => setSubmitted(false)}
-                className="text-xs font-medium text-[#B66D4B] underline underline-offset-4 hover:text-[#9E5B3C]"
-              >
-                {t.newRequest}
-              </button>
-            </div>
-          )}
         </div>
       </motion.div>
     </motion.div>
