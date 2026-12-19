@@ -82,7 +82,7 @@ export const Navbar: React.FC<NavbarProps> = ({
         }`}
       >
         <div
-          className={`max-w-7xl mx-auto px-5 sm:px-8 flex items-center justify-between gap-8 transition-[height] duration-500 ${
+          className={`max-w-7xl mx-auto px-5 sm:px-8 flex items-center justify-between gap-4 sm:gap-8 transition-[height] duration-500 ${
             isTransparentHero ? 'h-20 md:h-24' : 'h-16 md:h-[72px]'
           }`}
         >
@@ -158,14 +158,16 @@ export const Navbar: React.FC<NavbarProps> = ({
               ))}
             </div>
 
-            <button
-              type="button"
-              onClick={onOpenBooking}
-              className="btn btn-primary hidden sm:inline-flex !py-3 !px-6 !text-[11px]"
-            >
-              {t.bookNow}
-              <ArrowRight className="btn-arrow w-4 h-4" aria-hidden="true" />
-            </button>
+            <div className="hidden sm:block">
+              <button
+                type="button"
+                onClick={onOpenBooking}
+                className="btn btn-primary !py-3 !px-6 !text-[11px]"
+              >
+                {t.bookNow}
+                <ArrowRight className="btn-arrow w-4 h-4" aria-hidden="true" />
+              </button>
+            </div>
 
             <button
               type="button"

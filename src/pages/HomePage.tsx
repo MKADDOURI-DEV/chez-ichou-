@@ -58,14 +58,14 @@ export const HomePage: React.FC<HomePageProps> = ({
             imgClassName="w-full h-full object-cover object-center"
           />
         </motion.div>
-        <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-[#252522]/90 via-[#252522]/30 to-[#252522]/55" />
+        <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-[#252522]/95 via-[#252522]/55 to-[#252522]/60 sm:from-[#252522]/90 sm:via-[#252522]/30 sm:to-[#252522]/55" />
         <div aria-hidden="true" className="absolute inset-0 bg-[radial-gradient(ellipse_at_30%_80%,rgba(182,109,75,.22),transparent_60%)]" />
 
         <motion.div
-          className="relative z-10 max-w-7xl mx-auto w-full px-5 sm:px-8 pt-36 pb-28 md:pb-32"
+          className="relative z-10 max-w-7xl mx-auto w-full px-5 sm:px-8 pt-32 pb-24 sm:pt-36 sm:pb-28 md:pb-32"
           style={reduce ? undefined : { opacity: textOpacity }}
         >
-          <div className="max-w-4xl space-y-7">
+          <div className="max-w-4xl space-y-5 sm:space-y-7">
             <motion.p
               className="eyebrow !text-[#E9DDCC]"
               initial={reduce ? false : { opacity: 0, y: 12 }}
@@ -80,7 +80,7 @@ export const HomePage: React.FC<HomePageProps> = ({
             </h1>
 
             <motion.p
-              className="text-base sm:text-lg leading-relaxed text-[#F8F5EF]/85 max-w-2xl"
+              className="text-[15px] sm:text-lg leading-relaxed text-[#F8F5EF]/95 max-w-2xl [text-shadow:0_1px_12px_rgba(0,0,0,.55)]"
               initial={reduce ? false : { opacity: 0, y: 16 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 1, ease: EASE, delay: introDelay + 0.7 }}
@@ -89,13 +89,13 @@ export const HomePage: React.FC<HomePageProps> = ({
             </motion.p>
 
             <motion.div
-              className="flex flex-wrap items-center gap-4 pt-2"
+              className="flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-3 sm:gap-4 pt-2 [&_.btn]:justify-center [&_.btn]:!px-5 sm:[&_.btn]:!px-[1.9rem] [&_.btn]:!py-3.5 sm:[&_.btn]:!py-4"
               initial={reduce ? false : { opacity: 0, y: 16 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 1, ease: EASE, delay: introDelay + 0.9 }}
             >
-              <Magnetic>
-                <button type="button" onClick={() => onOpenBooking()} className="btn btn-primary">
+              <Magnetic className="max-sm:!block max-sm:w-full">
+                <button type="button" onClick={() => onOpenBooking()} className="btn btn-primary max-sm:w-full">
                   {h.ctaBook}
                   <ArrowRight className="btn-arrow w-4 h-4" aria-hidden="true" />
                 </button>
@@ -110,7 +110,7 @@ export const HomePage: React.FC<HomePageProps> = ({
 
         <motion.div
           aria-hidden="true"
-          className="absolute bottom-6 left-1/2 -translate-x-1/2 z-10 flex flex-col items-center gap-3 text-[#F8F5EF]/70"
+          className="absolute bottom-6 left-1/2 -translate-x-1/2 z-10 hidden md:flex flex-col items-center gap-3 text-[#F8F5EF]/70"
           initial={reduce ? false : { opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ delay: introDelay + 1.4, duration: 1 }}

@@ -122,3 +122,6 @@ html[dir="rtl"] .btn:hover:not(:disabled) .btn-arrow { transform: scaleX(-1) tra
 
 /* Never allow sideways scroll */
 html, body { overflow-x: clip; }
+
+/* Mobile typographic tuning (kept last so it overrides base rules) */
+@media (max-width: 639px) { .eyebrow { letter-spacing: .18em; font-size: .68rem; line-height: 1.7; } .display-lg { font-size: clamp(2.1rem, 9vw, 2.6rem); line-height: 1.05; } .btn { letter-spacing: .1em; font-size: .74rem; } }
