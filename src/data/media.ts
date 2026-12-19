@@ -148,4 +148,20 @@ export const MEDIA_ASSETS: Record<string, MediaAsset> = {
     category: 'exterior',
     isOfficialPropertyPhoto: false,
   },
+  diningTable: {
+    id: 'diningTable',
+    src: '/images/restaurant/table-dressee.jpg',
+    alt: { fr: 'Table dressée avec verres et couverts devant un tapis berbère', en: 'Set table with glasses and cutlery in front of a Berber rug', ar: 'مائدة معدة بالكؤوس والأواني أمام زربية أمازيغية' },
+    caption: { fr: 'La table', en: 'The table', ar: 'المائدة' },
+    category: 'restaurant',
+    isOfficialPropertyPhoto: true,
+  },
+  diningFlames: {
+    id: 'diningFlames',
+    src: '/images/restaurant/salle-feu.jpg',
+    alt: { fr: 'Salle à manger chaleureuse avec cheminée allumée et tapis berbère', en: 'Cosy dining room with a lit fireplace and Berber rug', ar: 'قاعة طعام دافئة بمدفأة مشتعلة وزربية أمازيغية' },
+    caption: { fr: 'Au coin du feu', en: 'By the fire', ar: 'بجانب المدفأة' },
+    category: 'restaurant',
+    isOfficialPropertyPhoto: true,
+  },
 };

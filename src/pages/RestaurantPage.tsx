@@ -79,10 +79,17 @@ export const RestaurantPage: React.FC<RestaurantPageProps> = ({ lang, onOpenBook
       </section>
 
       <section className="pb-24 md:pb-36">
-        <div className="max-w-5xl mx-auto px-5 sm:px-8">
+        <div className="max-w-6xl mx-auto px-5 sm:px-8 space-y-3 md:space-y-4">
           <ImageReveal className="aspect-[16/8] rounded-sm">
             <SmartImage mediaId="courtyardLounge" lang={lang} className="w-full h-full" />
           </ImageReveal>
+          <div className="grid grid-cols-2 md:grid-cols-3 gap-3 md:gap-4">
+            {['diningArt', 'diningFireplace', 'diningFlames', 'diningTable', 'diningSetting', 'diningPlate'].map((id) => (
+              <ImageReveal key={id} className="aspect-[3/4] rounded-sm">
+                <SmartImage mediaId={id} lang={lang} className="w-full h-full" />
+              </ImageReveal>
+            ))}
+          </div>
         </div>
       </section>
     </div>

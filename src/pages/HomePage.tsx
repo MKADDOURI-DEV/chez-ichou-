@@ -5,6 +5,7 @@ import { EASE, ImageReveal, Magnetic, Reveal, SplitReveal } from '../components/
 import { ArrowRight, ArrowUpRight, Mail, MapPin, MessageCircle, Phone } from 'lucide-react';
 import { BookingBar } from '../components/BookingBar';
 import { GoogleMapsLocation } from '../components/GoogleMapsLocation';
+import { HeroVideo } from '../components/HeroVideo';
 import { SmartImage } from '../components/SmartImage';
 import {
   EXPERIENCES_DATA,
@@ -57,6 +58,7 @@ export const HomePage: React.FC<HomePageProps> = ({
             className="w-full h-full"
             imgClassName="w-full h-full object-cover object-center"
           />
+          <HeroVideo src="/videos/hero-tour.mp4" poster="/images/exterior/piscine-nuit.jpg" reduceMotion={!!reduce} />
         </motion.div>
         <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-[#252522]/95 via-[#252522]/55 to-[#252522]/60 sm:from-[#252522]/90 sm:via-[#252522]/30 sm:to-[#252522]/55" />
         <div aria-hidden="true" className="absolute inset-0 bg-[radial-gradient(ellipse_at_30%_80%,rgba(182,109,75,.22),transparent_60%)]" />
@@ -233,9 +235,17 @@ export const HomePage: React.FC<HomePageProps> = ({
         <div aria-hidden="true" className="absolute -top-32 -end-32 w-[28rem] h-[28rem] rounded-full bg-[#B66D4B]/15 blur-3xl" />
         <div className="relative max-w-7xl mx-auto px-5 sm:px-8 grid grid-cols-1 lg:grid-cols-12 gap-14 items-center">
           <div className="lg:col-span-6 order-2 lg:order-1">
-            <ImageReveal className="aspect-[4/5] rounded-sm lg:rounded-e-[8rem]">
-              <SmartImage mediaId="moroccanTable" lang={lang} className="w-full h-full" />
-            </ImageReveal>
+            <div className="grid grid-cols-5 grid-rows-2 gap-3 h-[26rem] sm:h-[34rem] lg:h-[38rem]">
+              <ImageReveal className="col-span-3 row-span-2 rounded-sm lg:rounded-es-[6rem]">
+                <SmartImage mediaId="diningRug" lang={lang} className="w-full h-full" />
+              </ImageReveal>
+              <ImageReveal className="col-span-2 rounded-sm">
+                <SmartImage mediaId="diningSetting" lang={lang} className="w-full h-full" />
+              </ImageReveal>
+              <ImageReveal className="col-span-2 rounded-sm">
+                <SmartImage mediaId="diningPlate" lang={lang} className="w-full h-full" />
+              </ImageReveal>
+            </div>
           </div>
           <div className="lg:col-span-5 lg:col-start-8 order-1 lg:order-2 space-y-7">
             <Reveal><p className="eyebrow !text-[#E9DDCC]">{sec.diningKicker}</p></Reveal>
