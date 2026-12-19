@@ -3,6 +3,7 @@ import { Calendar, DoorOpen, Users } from 'lucide-react';
 import { ROOMS_DATA } from '../data/hotelData';
 import { TRANSLATIONS } from '../data/translations';
 import { BookingDraft, Language } from '../types';
+import { todayLocalISO } from '../utils/date';
 
 interface BookingBarProps {
   lang: Language;
@@ -18,7 +19,7 @@ export const BookingBar: React.FC<BookingBarProps> = ({
   onSubmit,
 }) => {
   const t = TRANSLATIONS[lang].bookingBar;
-  const todayStr = new Date().toISOString().split('T')[0];
+  const todayStr = todayLocalISO();
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
@@ -36,7 +37,7 @@ export const BookingBar: React.FC<BookingBarProps> = ({
           className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-4 items-end bg-[#F8F5EF] border border-[#E9DDCC] p-4 sm:p-5 rounded-sm shadow-sm"
         >
           {/* Check-in */}
-          <div className="lg:col-span-3">
+          <div className="lg:col-span-2">
             <label
               htmlFor="bar-checkin"
               className="flex items-center gap-1.5 text-xs font-medium text-[#252522]/70 mb-1.5"
@@ -55,7 +56,7 @@ export const BookingBar: React.FC<BookingBarProps> = ({
           </div>
 
           {/* Check-out */}
-          <div className="lg:col-span-3">
+          <div className="lg:col-span-2">
             <label
               htmlFor="bar-checkout"
               className="flex items-center gap-1.5 text-xs font-medium text-[#252522]/70 mb-1.5"
@@ -97,7 +98,7 @@ export const BookingBar: React.FC<BookingBarProps> = ({
           </div>
 
           {/* Room Choice */}
-          <div className="lg:col-span-2">
+          <div className="lg:col-span-3">
             <label
               htmlFor="bar-room"
               className="flex items-center gap-1.5 text-xs font-medium text-[#252522]/70 mb-1.5"
@@ -121,10 +122,10 @@ export const BookingBar: React.FC<BookingBarProps> = ({
           </div>
 
           {/* Submit */}
-          <div className="sm:col-span-2 lg:col-span-2">
+          <div className="sm:col-span-2 lg:col-span-3">
             <button
               type="submit"
-              className="w-full h-11 px-5 bg-[#B66D4B] text-[#F8F5EF] text-sm font-medium rounded-sm hover:bg-[#9E5B3C] transition-colors whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#B66D4B]"
+              className="w-full min-h-11 px-4 py-2 bg-[#B66D4B] text-[#F8F5EF] text-sm font-medium leading-tight text-center rounded-sm hover:bg-[#9E5B3C] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#B66D4B]"
             >
               {t.submit}
             </button>

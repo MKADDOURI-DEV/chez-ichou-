@@ -10,6 +10,7 @@ import {
 import { ROOMS_DATA } from '../data/hotelData';
 import { TRANSLATIONS } from '../data/translations';
 import { BookingDraft, Language } from '../types';
+import { todayLocalISO } from '../utils/date';
 
 interface BookingModalProps {
   isOpen: boolean;
@@ -47,7 +48,7 @@ export const BookingModal: React.FC<BookingModalProps> = ({
     };
   }, [isOpen, onClose]);
 
-  const todayStr = new Date().toISOString().split('T')[0];
+  const todayStr = todayLocalISO();
 
   const selectedRoom = ROOMS_DATA.find((r) => r.id === draft.roomId);
   const roomLabel = selectedRoom ? selectedRoom.name[lang] : barT.anyRoom;

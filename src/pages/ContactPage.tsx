@@ -15,6 +15,7 @@ import { toast } from '../components/motion/Toast';
 import { PROPERTY_INFO } from '../data/hotelData';
 import { TRANSLATIONS } from '../data/translations';
 import { Language } from '../types';
+import { todayLocalISO } from '../utils/date';
 
 interface ContactPageProps {
   lang: Language;
@@ -216,8 +217,12 @@ export const ContactPage: React.FC<ContactPageProps> = ({ lang }) => {
                     <input
                       id="contact-arrival"
                       type="date"
+                      min={todayLocalISO()}
                       value={arrival}
-                      onChange={(e) => setArrival(e.target.value)}
+                      onChange={(e) => {
+                        setArrival(e.target.value);
+                        if (departure && e.target.value && departure < e.target.value) setDeparture('');
+                      }}
                       className="field tabular-nums"
                     />
                   </div>
@@ -228,7 +233,7 @@ export const ContactPage: React.FC<ContactPageProps> = ({ lang }) => {
                     <input
                       id="contact-departure"
                       type="date"
-                      min={arrival || undefined}
+                      min={arrival || todayLocalISO()}
                       value={departure}
                       onChange={(e) => setDeparture(e.target.value)}
                       className="field tabular-nums"
