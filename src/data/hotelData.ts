@@ -633,8 +633,8 @@ export const GALLERY_ITEMS: Array<{
   mediaId: string;
   category: Exclude<GalleryCategory, 'all'>;
 }> = [
-  { id: 'gal-1', mediaId: 'heroValley', category: 'exterior' },
-  { id: 'gal-2', mediaId: 'courtyardPatio', category: 'exterior' },
+  { id: 'gal-1', mediaId: 'heroValley', category: 'experiences' },
+  { id: 'gal-2', mediaId: 'courtyardPatio', category: 'experiences' },
   { id: 'gal-3', mediaId: 'dadesGorges', category: 'exterior' },
   { id: 'gal-4', mediaId: 'valleyAtlas', category: 'exterior' },
   { id: 'gal-5', mediaId: 'valleyPass', category: 'exterior' },
