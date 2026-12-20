@@ -528,7 +528,7 @@ export const EXPERIENCES_DATA: ExperienceItem[] = [
       { fr: 'Sentiers pédestres naturels', en: 'Scenic walking trails', ar: 'مسارات مشي طبيعية' },
       { fr: 'Lumière dorée idéale en fin de journée', en: 'Golden-hour canyon light', ar: 'إضاءة ذهبية ساحرة آخر النهار' },
     ],
-    imageId: 'heroValley',
+    imageId: 'expMonkeyFingers',
   },
   {
     id: 'mountain-hiking',
@@ -552,7 +552,7 @@ export const EXPERIENCES_DATA: ExperienceItem[] = [
       { fr: 'Balades douces ou randonnées soutenues', en: 'Gentle walks or full-day treks', ar: 'جولات خفيفة أو مسارات ليوم كامل' },
       { fr: 'Conseils d’itinéraires sur place', en: 'Local trail orientation at reception', ar: 'إرشادات للمسارات عند الاستقبال' },
     ],
-    imageId: 'terracePool',
+    imageId: 'valleyPeaks',
   },
   {
     id: 'berber-villages',
@@ -576,7 +576,7 @@ export const EXPERIENCES_DATA: ExperienceItem[] = [
       { fr: 'Rencontre avec les habitants', en: 'Authentic local encounters', ar: 'لقاءات ودية مع السكان المحليين' },
       { fr: 'Architecture en terre préservée', en: 'Preserved earthen heritage', ar: 'تراث معماري طيني أصيل' },
     ],
-    imageId: 'courtyardLounge',
+    imageId: 'expBerberVillage',
   },
   {
     id: 'cultural-discovery',
@@ -600,7 +600,7 @@ export const EXPERIENCES_DATA: ExperienceItem[] = [
       { fr: 'Gastronomie familiale marocaine', en: 'Traditional Moroccan home cooking', ar: 'مأكولات مغربية تقليدية' },
       { fr: 'Atmosphère calme et accueillante', en: 'Warm, unhurried atmosphere', ar: 'أجواء دافئة وهادئة' },
     ],
-    imageId: 'moroccanTable',
+    imageId: 'expMarket',
   },
   {
     id: 'guided-excursions',
@@ -624,7 +624,7 @@ export const EXPERIENCES_DATA: ExperienceItem[] = [
       { fr: 'Mise en relation avec guides locaux', en: 'Coordination with local guides', ar: 'تنسيق مباشر مع مرشدين محليين' },
       { fr: 'Arrêts photographiques sélectionnés', en: 'Curated scenic viewpoints', ar: 'نقاط توقف مختارة للتصوير' },
     ],
-    imageId: 'roomTadelakt',
+    imageId: 'expRoad',
   },
 ];
 
